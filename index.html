@@ -350,6 +350,22 @@ circle{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
 .newtab{position:absolute;top:3px;right:10px;padding:1px 6px;border-radius:999px;font:700 11px/1.3 'Anuphan',sans-serif;letter-spacing:.06em;color:#0E0E22;background:var(--a2)}
 .rd{display:flex;gap:16px;align-items:stretch;height:calc(100vh - 250px);min-height:420px}.rdcol{flex:1 1 0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 16px 2px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}.rdcol>*{flex:none}@media (max-width:860px){.rd{flex-direction:column;height:auto}.rdcol{overflow:visible}}
 @media (prefers-reduced-motion:reduce){.cosmic::before,.cosmic::after,.newbadge,.newtab{animation:none!important}}
+/* phone polish */
+@media (max-width:600px){
+[style*="font-size: 56px"],[style*="font-size:56px"]{font-size:clamp(32px,10vw,56px)!important}
+[style*="font-size: 64px"],[style*="font-size:64px"]{font-size:clamp(44px,14vw,64px)!important}
+[style*="font-size: 40px"],[style*="font-size:40px"]{font-size:clamp(28px,8.4vw,40px)!important;line-height:1.15!important}
+[style*="font-size: 36px"],[style*="font-size:36px"]{font-size:clamp(26px,7.6vw,36px)!important}
+h1[style*="font-size:27px"],h1[style*="font-size: 27px"]{font-size:22px!important}
+button[style*="min-height: 76px"],button[style*="min-height:76px"]{padding:10px 14px!important;min-height:64px!important}
+button[style*="min-height: 76px"] [style*="font-size: 21px"],button[style*="min-height:76px"] [style*="font-size:21px"]{font-size:17px!important}
+}
+@media (max-width:420px){
+[data-tabbar]>div{padding:6px 4px!important;gap:2px!important}
+[data-tabbar] button span{font-size:10.5px!important;letter-spacing:-.01em}
+svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:flex-start;margin-top:4px}
+.newtab{top:-1px!important;right:2px!important;padding:0 4px!important;font-size:9px!important;line-height:1.4!important}
+}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -538,7 +554,7 @@ circle{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
 <button type="button" sc-camel-on-click="{{ qs.close }}" aria-label="{{qs.closeLabel}}" style="cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid var(--line);color:var(--text);font-size:18px">✕</button>
 </div>
 <div style="flex:1;min-height:0;overflow-y:auto;padding:0 18px 12px;display:flex;flex-direction:column;gap:12px">
-<a href="/_blob/fee0a157cae6c13ba84373a23d3d54c6" download="The Study Night Answer Sheet.pdf" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,0.07);border:1px solid var(--line);color:var(--text);text-decoration:none">
+<a href="assets/answer-sheet.pdf" download="The Study Night Answer Sheet.pdf" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,0.07);border:1px solid var(--line);color:var(--text);text-decoration:none">
 <svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;stroke:var(--a1)" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"></path><path d="M14 3v5h5"></path></svg>
 <span style="flex:1;min-width:0;font-family:'Anuphan',sans-serif;font-weight:600;font-size:14.5px">{{qs.dlTitle}}</span>
 <svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;stroke:var(--a1)" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
@@ -5559,8 +5575,8 @@ const guideTh = this.state.guideLang === 'th';
 const gd = guideTabs.indexOf(tab) >= 0 ? this.guideData(tab, guideTh) : null;
 const goTo = (st) => () => { this.sfx('tap'); this.setState(Object.assign({}, st, { guideSeen: Object.assign({}, this.state.guideSeen || {}, { [st.tab]: true }) })); };
 const PGO = [goTo({ tab: 'manifest' }), goTo({ tab: 'content', cmode: 'learn' }), goTo({ tab: 'content', cmode: 'exam' }), goTo({ tab: 'mission', game: 'survive' }), goTo({ tab: 'mission', game: 'anomaly' })];
-const guidePics = guideTh ? [{ src: '/_blob/db2969e6d1e6e7ff7cefdec6dadc3913', label: 'Manifest', sub: 'ส่งคำอธิษฐานขึ้นดาว' },{ src: '/_blob/d4fa69a288e82ba6deb5af71ab97e489', label: 'ลูกโลก', sub: 'หมุนโลก เลือกประเทศ แล้วเรียน' },{ src: '/_blob/dff36e8293bb6cae437d0ddf1f3c9fa5', label: 'ข่าวและข้อสอบ', sub: 'หัวข้อข่าว ปฏิทิน สถิติ' },{ src: '/_blob/f49814d8ad953d9dab2db3a14a0daf75', label: 'Survive the Night', sub: 'เกมเอาตัวรอดแบบสบายๆ' },{ src: '/_blob/f193e4a9c689f7b15c5bb365c00b48b0', label: 'Anomaly House', sub: 'หาสิ่งที่ผิดปกติในห้อง' }] : [{ src: '/_blob/db2969e6d1e6e7ff7cefdec6dadc3913', label: 'Manifest', sub: 'Wish upon the stars' },{ src: '/_blob/d4fa69a288e82ba6deb5af71ab97e489', label: 'The Globe', sub: 'Spin, tap a country, learn' },{ src: '/_blob/dff36e8293bb6cae437d0ddf1f3c9fa5', label: 'News and exam', sub: 'Headlines, calendar, stats' },{ src: '/_blob/f49814d8ad953d9dab2db3a14a0daf75', label: 'Survive the Night', sub: 'A gentle survival game' },{ src: '/_blob/f193e4a9c689f7b15c5bb365c00b48b0', label: 'Anomaly House', sub: 'Find the odd one out' }];
-const tour = [{ src: '/_blob/db2969e6d1e6e7ff7cefdec6dadc3913', title: 'Manifest', tag: 'NEW', desc: 'Type what you want to happen tonight and send it up to the stars.', go: PGO[0] },{ src: '/_blob/d4fa69a288e82ba6deb5af71ab97e489', title: 'Lessons · The Globe', tag: 'Content', desc: 'Spin the globe, tap a country, learn its grammar unit and collect stamps.', go: PGO[1] },{ src: '/_blob/dff36e8293bb6cae437d0ddf1f3c9fa5', title: 'News and exam', tag: 'Content', desc: 'Daily headline, passage on the left, questions on the right.', go: PGO[2] },{ src: '/_blob/f49814d8ad953d9dab2db3a14a0daf75', title: 'Survive the Night', tag: 'Mission', desc: 'A gentle survival game built from questions.', go: PGO[3] },{ src: '/_blob/f193e4a9c689f7b15c5bb365c00b48b0', title: 'Anomaly House', tag: 'Mission', desc: 'One room, five objects. Tap the odd one out.', go: PGO[4] }];
+const guidePics = guideTh ? [{ src: 'assets/guide-manifest.jpg', label: 'Manifest', sub: 'ส่งคำอธิษฐานขึ้นดาว' },{ src: 'assets/guide-globe.jpg', label: 'ลูกโลก', sub: 'หมุนโลก เลือกประเทศ แล้วเรียน' },{ src: 'assets/guide-news.jpg', label: 'ข่าวและข้อสอบ', sub: 'หัวข้อข่าว ปฏิทิน สถิติ' },{ src: 'assets/guide-survive.jpg', label: 'Survive the Night', sub: 'เกมเอาตัวรอดแบบสบายๆ' },{ src: 'assets/guide-anomaly.jpg', label: 'Anomaly House', sub: 'หาสิ่งที่ผิดปกติในห้อง' }] : [{ src: 'assets/guide-manifest.jpg', label: 'Manifest', sub: 'Wish upon the stars' },{ src: 'assets/guide-globe.jpg', label: 'The Globe', sub: 'Spin, tap a country, learn' },{ src: 'assets/guide-news.jpg', label: 'News and exam', sub: 'Headlines, calendar, stats' },{ src: 'assets/guide-survive.jpg', label: 'Survive the Night', sub: 'A gentle survival game' },{ src: 'assets/guide-anomaly.jpg', label: 'Anomaly House', sub: 'Find the odd one out' }];
+const tour = [{ src: 'assets/guide-manifest.jpg', title: 'Manifest', tag: 'NEW', desc: 'Type what you want to happen tonight and send it up to the stars.', go: PGO[0] },{ src: 'assets/guide-globe.jpg', title: 'Lessons · The Globe', tag: 'Content', desc: 'Spin the globe, tap a country, learn its grammar unit and collect stamps.', go: PGO[1] },{ src: 'assets/guide-news.jpg', title: 'News and exam', tag: 'Content', desc: 'Daily headline, passage on the left, questions on the right.', go: PGO[2] },{ src: 'assets/guide-survive.jpg', title: 'Survive the Night', tag: 'Mission', desc: 'A gentle survival game built from questions.', go: PGO[3] },{ src: 'assets/guide-anomaly.jpg', title: 'Anomaly House', tag: 'Mission', desc: 'One room, five objects. Tap the odd one out.', go: PGO[4] }];
 const hideImg = (e) => { e.currentTarget.style.display = 'none'; };
 guidePics.forEach((q, i) => { q.go = PGO[i]; q.err = hideImg; });
 tour.forEach((q) => { q.err = hideImg; });
