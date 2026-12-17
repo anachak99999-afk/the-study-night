@@ -366,6 +366,32 @@ button[style*="min-height: 76px"] [style*="font-size: 21px"],button[style*="min-
 svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:flex-start;margin-top:4px}
 .newtab{top:-1px!important;right:2px!important;padding:0 4px!important;font-size:9px!important;line-height:1.4!important}
 }
+
+/* realistic space + globe views */
+.realspace{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden;background:#000}
+.rs-mw{position:absolute;inset:-4%;background:url(assets/space-milkyway.jpg) center/cover no-repeat;opacity:.55}
+.realspace img{position:absolute;mix-blend-mode:screen;border-radius:50%}
+.rs-moon{width:clamp(70px,9vw,150px);right:5%;top:12%;opacity:.95}
+.rs-sat{width:clamp(110px,14vw,240px);left:2%;bottom:16%;opacity:.9;border-radius:0}
+.rs-jup{width:clamp(40px,4.6vw,78px);left:9%;top:16%;opacity:.9}
+.rs-mars{width:clamp(16px,1.6vw,28px);right:22%;bottom:22%;opacity:.95}
+[data-tab]:has(.realspace) .sp,[data-tab]:has(.realspace) .blobs{display:none!important}
+[data-tab]:has(.realspace){background:transparent!important;overflow-x:clip}
+.gwrap{animation:gfade .8s ease both;width:100%}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+.gviews{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.gviews button{font-size:15px!important;padding:8px 16px!important}
+.gwrap .pop[role=dialog]{position:fixed;right:16px;bottom:96px;z-index:60;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 180px);overflow:auto}
+.gv-space .gbox{flex:1 1 auto!important;width:100%;max-width:min(94vw,calc(100vh - 150px),1100px)!important}
+.gv-space .gball::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 60px 8px rgba(110,170,255,.28);pointer-events:none}
+.gv-orbit .gbox{flex:none!important;width:100vw;max-width:none!important;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.gv-orbit .gstage{--H:min(74vh,820px);position:relative;height:var(--H);overflow:hidden}
+.gv-orbit .gball{position:absolute!important;width:calc(var(--H) * 2.3);left:50%;top:calc(var(--H) * 0.14);margin-left:calc(var(--H) * -1.15);animation:none!important;transform:rotate(-13deg);transform-origin:50% 50%}
+.gv-orbit .gball::before{content:"";position:absolute;inset:-1.2%;border-radius:50%;box-shadow:0 0 calc(var(--H) * .09) calc(var(--H) * .03) rgba(90,160,255,.55),inset 0 0 calc(var(--H) * .05) rgba(140,200,255,.45);pointer-events:none;z-index:2}
+.gv-orbit .gstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.gv-orbit .gshadow{display:none}
+[data-tab]:has(.gv-orbit) .rs-sat,[data-tab]:has(.gv-orbit) .rs-mars{display:none}
+@media (max-width:600px){.gv-orbit .gstage{--H:min(62vh,560px)}.gv-orbit .gball{width:calc(var(--H) * 2.6);margin-left:calc(var(--H) * -1.3)}}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -725,10 +751,13 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 
 <!-- GLOBE -->
 <sc-if value="{{ lv.isGlobe }}" hint-placeholder-val="{{ true }}">
-<div class="rise" style="display:flex;flex-direction:column;gap:18px;align-items:center">
+<div class="realspace" aria-hidden="true"><div class="rs-mw"></div><img class="rs-moon" src="assets/space-moon.jpg" alt=""><img class="rs-sat" src="assets/space-saturn.jpg" alt=""><img class="rs-jup" src="assets/space-jupiter.jpg" alt=""><img class="rs-mars" src="assets/space-mars.jpg" alt=""></div>
+<div class="{{lv.gWrapCls}}" style="display:flex;flex-direction:column;gap:18px;align-items:center">
+<div role="group" aria-label="{{lv.gViewAria}}" class="gviews"><sc-for list="{{lv.gViews}}" as="gv" hint-placeholder-count="2"><button type="button" aria-pressed="{{gv.on}}" sc-camel-on-click="{{ gv.pick }}" style="{{gv.style}}">{{gv.label}}</button></sc-for></div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;width:100%">
-<div style="position:relative;flex:1 1 300px;max-width:min(720px,max(380px,calc(100vh - 340px)))">
-<div class="floaty" style="position:relative">
+<div class="gbox" style="position:relative;flex:1 1 300px;max-width:min(720px,max(380px,calc(100vh - 340px)))">
+<div class="gstage">
+<div class="floaty gball" style="position:relative">
 <canvas data-gtex="1" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas>
 <svg data-globe="1" sc-camel-view-box="0 0 520 520" role="img" aria-label="{{lv.globeAria}}" style="position:relative;width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">
 <defs>
@@ -754,8 +783,9 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 </g>
 </svg>
 </div>
+</div>
 <div class="gshadow" style="width:62%;height:28px;margin:-4px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,0.6),transparent);filter:blur(5px)"></div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px"><div role="group" aria-label="{{lv.gModeAria}}" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><sc-for list="{{lv.gModes}}" as="gm" hint-placeholder-count="2"><button type="button" aria-pressed="{{gm.on}}" sc-camel-on-click="{{ gm.pick }}" style="{{gm.style}}">{{gm.label}}</button></sc-for></div><div style="max-width:460px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5">{{lv.gNote}}</div><div style="text-align:center;color:var(--dim);font-size:11.5px">{{lv.gCredit}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px"><div role="group" aria-label="{{lv.gModeAria}}" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><sc-for list="{{lv.gModes}}" as="gm" hint-placeholder-count="2"><button type="button" aria-pressed="{{gm.on}}" sc-camel-on-click="{{ gm.pick }}" style="{{gm.style}}">{{gm.label}}</button></sc-for></div><div style="max-width:460px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5">{{lv.gNote}}</div><div style="text-align:center;color:var(--dim);font-size:11.5px">{{lv.gCredit}}</div><div style="max-width:620px;text-align:center;color:var(--dim);font-size:11px">{{lv.gSpaceCredit}}</div></div>
 </div>
 <sc-if value="{{ lv.gp.show }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="{{lv.gp.title}}" class="pop" sc-camel-on-click="{{ lv.gp.stop }}" style="flex:1 1 300px;max-width:380px;box-sizing:border-box;background:#101532;border:1px solid #3a4380;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:11px;color:#F5F5FF;box-shadow:0 26px 60px -18px rgba(0,0,0,0.85)">
@@ -1798,6 +1828,7 @@ this._pp.observe(el);
 }
 componentDidMount() {
 setTimeout(() => this.gDrawSoon(), 300);
+try { window.addEventListener('resize', () => { if (document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); }); } catch (x) {}
 this._gSun = setInterval(() => { try { if (this.state.gMode !== 'day' && document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); } catch (x) {} }, 60000);
 this.flameInit();
 this.stnLoad();
@@ -2794,6 +2825,10 @@ G.tex[key] = t;
 gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, G.tex[key]);
 return true;
 }
+gLat0() {
+const st = this.state, b = st.lat === undefined ? 14 : st.lat;
+return st.gView === 'orbit' ? Math.max(-80, b - 34) : b;
+}
 gDrawSoon() {
 if (this._gRaf) return;
 const f = () => { this._gRaf = 0; try { this.gDraw(); } catch (x) {} };
@@ -2813,13 +2848,13 @@ const okN = this.gTex(G, 'night', T.night, 1);
 if (G.fail) { if (this.state.gtex) this.setState({ gtex: false }); return; }
 if (!okD || !okN) return;
 const dpr = Math.min(2, window.devicePixelRatio || 1);
-const w = Math.max(1, Math.round((cv.clientWidth || 520) * dpr));
+const w = Math.max(1, Math.round(Math.min(3600, (cv.clientWidth || 520) * dpr)));
 if (cv.width !== w || cv.height !== w) { cv.width = w; cv.height = w; }
 const gl = G.gl, U = G.U, r = Math.PI / 180;
 gl.viewport(0, 0, w, w); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
 const sun = this.sunLL(Date.now());
 gl.uniform2f(U.uC, w / 2, w / 2); gl.uniform1f(U.uR, w * 240 / 520);
-gl.uniform1f(U.uLon0, (st.lon || 0) * r); gl.uniform1f(U.uLat0, (st.lat === undefined ? 14 : st.lat) * r);
+gl.uniform1f(U.uLon0, (st.lon || 0) * r); gl.uniform1f(U.uLat0, this.gLat0() * r);
 gl.uniform3f(U.uSun, Math.cos(sun.lat * r) * Math.cos(sun.lon * r), Math.cos(sun.lat * r) * Math.sin(sun.lon * r), Math.sin(sun.lat * r));
 gl.uniform1f(U.uLive, live ? 1 : 0);
 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -2847,7 +2882,7 @@ const ctx = cv.getContext('2d');
 if (!ctx) { G.no2d = true; return false; }
 if (!G.idata) G.idata = ctx.createImageData(N, N);
 const o = G.idata.data, R = N * 240 / 520, C = N / 2, r = Math.PI / 180;
-const lon0 = (st.lon || 0) * r, lat0 = (st.lat === undefined ? 14 : st.lat) * r, sp0 = Math.sin(lat0), cp0 = Math.cos(lat0);
+const lon0 = (st.lon || 0) * r, lat0 = this.gLat0() * r, sp0 = Math.sin(lat0), cp0 = Math.cos(lat0);
 const sun = this.sunLL(Date.now()), sl = sun.lat * r, sn = sun.lon * r;
 const SX = Math.cos(sl) * Math.cos(sn), SY = Math.cos(sl) * Math.sin(sn), SZ = Math.sin(sl);
 for (let y = 0; y < N; y++) {
@@ -4623,7 +4658,7 @@ const btnP = "cursor:pointer;border:0;min-height:48px;padding:0 28px;border-radi
 const btnG = "cursor:pointer;min-height:48px;padding:0 24px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--text);font-family:'Anuphan',sans-serif;font-weight:500;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,0.28)";
 
 /* ----- globe ----- */
-const lon0 = st.lon, lat0 = st.lat === undefined ? 14 : st.lat, Rr = 240, cx = 260, cy = 260;
+const lon0 = st.lon, lat0 = this.gLat0(), Rr = 240, cx = 260, cy = 260;
 const gtex = !!st.gtex, gLive = st.gMode !== 'day';
 const sel = st.sel;
 const landStyle = (fill, on) => gtex ? (on ? 'cursor:pointer;fill:rgba(255,255,255,0.13);stroke:#fff;stroke-width:1.6;stroke-linejoin:round' : 'cursor:pointer;fill:rgba(0,0,0,0);stroke:none') : 'cursor:pointer;fill:' + fill + ';stroke:' + (on ? '#ffffff' : 'rgba(40,60,30,0.55)') + ';stroke-width:' + (on ? 2 : 0.6) + ';stroke-linejoin:round';
@@ -4670,6 +4705,11 @@ const bkkH = (new Date(Date.now() + 7 * 3600000)).getUTCHours(), bkkM = (new Dat
 const sunV = this.geoVec(sunNow.lon, sunNow.lat, HUB[0], HUB[1]);
 const MON = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 const gModeBtn = (on) => "cursor:pointer;font-family:'Anuphan',sans-serif;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;" + (on ? 'background:var(--a1);color:var(--onA);border:1px solid var(--a1)' : 'background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--line)');
+const gOrbit = st.gView === 'orbit';
+const gViews = [
+{ label: L('🌌 มองจากอวกาศ', '🌌 Space view'), on: gOrbit ? 'false' : 'true', style: gModeBtn(!gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'space' }); setTimeout(() => this.gDrawSoon(), 60); } },
+{ label: L('🛰️ มองจากวงโคจร', '🛰️ Orbit view'), on: gOrbit ? 'true' : 'false', style: gModeBtn(gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'orbit', lon: 101, lat: 14 }); setTimeout(() => this.gDrawSoon(), 60); } }];
+const gWrapCls = 'gwrap ' + (gOrbit ? 'gv-orbit' : 'gv-space');
 const gModes = [
 { label: L('ตามเวลาจริง', 'Live sunlight'), on: gLive ? 'true' : 'false', style: gModeBtn(gLive), pick: () => { this.sfx('tap'); this.setState({ gMode: 'live' }); } },
 { label: L('สีโลกเต็มดวง', 'Full daylight'), on: gLive ? 'false' : 'true', style: gModeBtn(!gLive), pick: () => { this.sfx('tap'); this.setState({ gMode: 'day' }); } }];
@@ -5027,7 +5067,7 @@ btnP: btnP, btnG: btnG, btnPStart: btnP + ';align-self:flex-start', btnDark: btn
 globeAria: L('ลูกโลกหมุนได้ ประเทศไทยเปิดอยู่ ประเทศอื่นล็อก', 'Rotating globe. Thailand is open, other countries are locked.'),
 lands: lands, grat: this.geoGrid(lon0, lat0, Rr, cx, cy), pin: pin,
 gHide: gtex ? 'display:none' : '', gGratSt: gtex ? 'fill:none;stroke:rgba(255,255,255,0.10);stroke-width:0.5;pointer-events:none' : 'fill:none;stroke:rgba(255,255,255,0.22);stroke-width:0.6;pointer-events:none',
-gBorders: gtex ? this.geoLines(this.geoBorders(), lon0, lat0, Rr, cx, cy) : '', gArcs: gArcs, gPlanes: gPlanes, gLabels: gLabels, gModes: gModes, gNote: gNote, gCredit: gCredit, gModeAria: L('โหมดภาพลูกโลก', 'Globe view mode'),
+gBorders: gtex ? this.geoLines(this.geoBorders(), lon0, lat0, Rr, cx, cy) : '', gArcs: gArcs, gPlanes: gPlanes, gLabels: gLabels, gModes: gModes, gViews: gViews, gWrapCls: gWrapCls, gViewAria: L('มุมมองลูกโลก', 'Globe view'), gSpaceCredit: L('ภาพอวกาศ: ทางช้างเผือก ESO/S. Brunier (CC BY 4.0) · ดวงจันทร์ G. H. Revera (CC BY-SA 3.0) · ดาวอังคาร ESA/MPS OSIRIS (CC BY-SA 3.0 IGO) · ดาวพฤหัสฯ NASA/ESA/A. Simon · ดาวเสาร์ NASA/JPL/SSI', 'Space imagery: Milky Way ESO/S. Brunier (CC BY 4.0) · Moon G. H. Revera (CC BY-SA 3.0) · Mars ESA/MPS OSIRIS (CC BY-SA 3.0 IGO) · Jupiter NASA/ESA/A. Simon · Saturn NASA/JPL/SSI'), gNote: gNote, gCredit: gCredit, gModeAria: L('โหมดภาพลูกโลก', 'Globe view mode'),
 exploreTitle: isSoc ? L('คุณเรียนสาระนี้ไปแล้ว', 'Strand progress') : L('คุณสำรวจประเทศไทยแล้ว', 'You have explored Thailand'), totalPctLabel: totalPct + '%',
 totBarO: bar(totalPct).o, totBarI: bar(totalPct).i,
 coinsLabel: L('เหรียญของคุณ', 'Your coins'), coinsVal: String(lr.coins),
