@@ -419,6 +419,40 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 @keyframes fzSpin{to{transform:rotate(360deg)}}
 @media (max-width:600px){.fz-astro{width:60px;height:70px;right:2%}.fz-orb{transform:scale(.6);right:0;top:8%}.fz-ufo{transform:scale(.7)}}
 @media (prefers-reduced-motion:reduce){.fest *{animation:none!important}.fz-lan{display:none}}
+
+/* daily plan + pro */
+.dayplan{box-sizing:border-box;border-radius:28px;padding:22px;background:linear-gradient(160deg,rgba(255,107,97,.14),rgba(95,224,160,.10) 60%,rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -34px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.dp-title{font-family:'Anuphan',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.dp-sub{color:var(--muted);font-size:14.5px;margin-top:2px}
+.dp-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dp-flame{font-family:'Anuphan',sans-serif;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(255,138,92,.14);border:1px solid rgba(255,138,92,.5)}
+.dp-prog{display:flex;align-items:center;gap:12px}
+.dp-bar{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.dp-count{font-family:'Anuphan',sans-serif;font-weight:800;font-size:16px;min-width:44px;text-align:right}
+.dp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.dp-item{cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:12px 14px;border-radius:18px;background:rgba(8,10,30,.55);border:1px solid var(--line);color:var(--text);transition:transform .15s,border-color .15s}
+.dp-item:hover{transform:translateY(-2px);border-color:var(--a1)}
+.dp-ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.08)}
+.dp-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.dp-it{font-family:'Anuphan',sans-serif;font-weight:700;font-size:15.5px}
+.dp-is{color:var(--dim);font-size:13px}
+.dp-go{flex:none;font-family:'Anuphan',sans-serif;font-weight:700;font-size:13.5px;color:var(--a1)}
+.dp-done{border-color:rgba(61,220,151,.55);background:rgba(61,220,151,.10)}
+.dp-done .dp-ic{background:#3DDC97;color:#04261A;font-weight:800}
+.dp-done .dp-go{color:#3DDC97}
+.dp-claim{cursor:pointer;min-height:52px;border-radius:999px;border:0;background:linear-gradient(90deg,#FFC83D,#FF8A5C);color:#2a1000;font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:dpPulse 1.6s ease-in-out infinite}
+@keyframes dpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.dp-claimed{text-align:center;font-family:'Anuphan',sans-serif;font-weight:700;padding:12px;border-radius:16px;background:rgba(61,220,151,.14);border:1px solid #3DDC97}
+.dp-pro{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,200,61,.16),rgba(255,138,92,.10));border:1px solid rgba(255,200,61,.55)}
+.dp-pro-tx{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}
+.dp-pro-t{font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px;color:#FFE08A}
+.dp-pro-s{font-size:13.5px;color:var(--muted)}
+.dp-pro-b{cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #FFC83D;background:transparent;color:#FFE08A;font-family:'Anuphan',sans-serif;font-weight:700;font-size:14.5px}
+.procard{border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,rgba(255,200,61,.18),rgba(255,138,92,.10));border:1px solid rgba(255,200,61,.6)}
+.probadge{margin-left:6px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#FFC83D,#FF8A5C);color:#2a1000;font-size:10.5px;font-weight:800;letter-spacing:.04em}
+@media (max-width:600px){.dayplan{padding:16px;border-radius:22px}.dp-title{font-size:22px}.dp-right{width:100%}.dp-right button{flex:1}}
+@media (prefers-reduced-motion:reduce){.dp-claim{animation:none}}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -452,7 +486,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(8,8,24,0.55);border-bottom:1px solid var(--line)">
 <div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:5px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
 <div style="display:flex;align-items:center;gap:8px">
-<button type="button" class="coinbtn" sc-camel-on-click="{{ openTopup }}" aria-label="{{topup.openLabel}}" style="cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 4px 0 10px;border-radius:999px;background:linear-gradient(135deg,rgba(255,200,61,0.28),rgba(255,200,61,0.1));border:1px solid #FFC83D;color:var(--text);font-family:'Anuphan',sans-serif;font-weight:800;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,0.3)"><span style="font-size:15px">🪙</span>{{coins}}<span style="width:24px;height:24px;border-radius:50%;background:#FFC83D;color:#2a1e00;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin-left:2px">+</span></button>
+<button type="button" class="coinbtn" sc-camel-on-click="{{ openTopup }}" aria-label="{{topup.openLabel}}" style="cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 4px 0 10px;border-radius:999px;background:linear-gradient(135deg,rgba(255,200,61,0.28),rgba(255,200,61,0.1));border:1px solid #FFC83D;color:var(--text);font-family:'Anuphan',sans-serif;font-weight:800;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,0.3)"><span style="font-size:15px">🪙</span>{{coins}}<sc-if value="{{ dy.pro }}" hint-placeholder-val="{{ false }}"><span class="probadge">PRO</span></sc-if><span style="width:24px;height:24px;border-radius:50%;background:#FFC83D;color:#2a1e00;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin-left:2px">+</span></button>
 <div style="width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center">
 <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:#fff" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg>
 </div>
@@ -512,6 +546,15 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <h1 style="margin:0;font-family:'Anuphan',sans-serif;font-weight:800;font-size:52px;line-height:1.25;letter-spacing:-0.01em;text-wrap:balance">Welcome to<br><span style="background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent">The Study Night</span></h1>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:5px 12px;border-radius:999px;background:rgba(8,8,24,0.55);border:1px solid rgba(255,255,255,0.25);font-size:13px;font-weight:600">Social Studies + English</span><span style="padding:5px 12px;border-radius:999px;background:rgba(8,8,24,0.55);border:1px solid rgba(255,255,255,0.25);font-size:13px;font-weight:600">Kids and teens</span><span style="padding:5px 12px;border-radius:999px;background:rgba(8,8,24,0.55);border:1px solid rgba(255,255,255,0.25);font-size:13px;font-weight:600">No ranking, no bullying</span></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button type="button" sc-camel-on-click="{{ homeContact }}" style="cursor:pointer;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#10142f;border:0;font-family:'Anuphan',sans-serif;font-weight:700;font-size:15px">Sponsor or hire us</button><span style="font-size:13px;color:#C9CBE8">Partnerships · Custom projects</span></div>
+</div>
+
+<div class="dayplan">
+<div class="dp-head"><div><div class="dp-title">{{dy.title}}</div><div class="dp-sub">{{dy.sub}}</div></div><div class="dp-right"><span class="dp-flame">{{dy.flame}}</span><button type="button" sc-camel-on-click="{{ dy.checkin }}" style="{{dy.ciStyle}}">{{dy.ciLabel}}</button></div></div>
+<div class="dp-prog"><div class="dp-bar"><div style="{{dy.barStyle}}"></div></div><span class="dp-count">{{dy.count}}</span></div>
+<div class="dp-grid"><sc-for list="{{dy.items}}" as="di" hint-placeholder-count="4"><button type="button" class="{{di.cls}}" sc-camel-on-click="{{ di.go }}"><span class="dp-ic">{{di.icon}}</span><span class="dp-tx"><span class="dp-it">{{di.title}}</span><span class="dp-is">{{di.sub}}</span></span><span class="dp-go">{{di.mark}}</span></button></sc-for></div>
+<sc-if value="{{ dy.canClaim }}" hint-placeholder-val="{{ false }}"><button type="button" class="dp-claim" sc-camel-on-click="{{ dy.claim }}">{{dy.claimLabel}}</button></sc-if>
+<sc-if value="{{ dy.claimed }}" hint-placeholder-val="{{ false }}"><div class="dp-claimed">{{dy.claimedText}}</div></sc-if>
+<sc-if value="{{ dy.noPro }}" hint-placeholder-val="{{ true }}"><div class="dp-pro"><div class="dp-pro-tx"><span class="dp-pro-t">⭐ {{dy.proTitle}}</span><span class="dp-pro-s">{{dy.proPitch}}</span></div><button type="button" sc-camel-on-click="{{ dy.proOpen }}" class="dp-pro-b">{{dy.proCta}} · {{dy.proPrice}}</button></div></sc-if>
 </div>
 
 <div class="homerail" style="display:flex;flex-direction:column;gap:14px">
@@ -1711,6 +1754,9 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div role="dialog" aria-label="{{topup.title}}" class="pop" style="width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:24px">{{topup.title}}</div><button type="button" sc-camel-on-click="{{ topup.close }}" aria-label="{{topup.closeLabel}}" style="cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--text);font-size:20px">✕</button></div>
 <div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:20px;color:var(--a2)">🪙 {{topup.balance}}</div>
+<div class="procard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:21px">⭐ {{dy.proTitle}}</span><span style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:14px;color:#FFC83D">{{dy.proPrice}}</span></div><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{dy.proPerks}}" as="pk" hint-placeholder-count="4"><div style="font-size:14.5px">{{pk.t}}</div></sc-for></div><button type="button" sc-camel-on-click="{{ dy.proToggle }}" style="{{dy.proBtnStyle}}">{{dy.proBtn}}</button><div style="font-size:12.5px;color:var(--dim)">{{dy.proDemo}}</div></div>
+<div style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px;margin-top:4px">🪙 {{topup.title}}</div>
+
 <div style="border-radius:16px;padding:12px 16px;font-size:13.5px;line-height:1.5;border:1px solid #FFC83D;background:rgba(255,200,61,0.14)">{{topup.demo}}</div>
 <sc-for list="{{topup.packs}}" as="k" hint-placeholder-count="3">
 <button type="button" class="card3d" sc-camel-on-click="{{ k.buy }}" style="{{k.style}}"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:26px">{{k.icon}}</span><span style="display:flex;flex-direction:column;align-items:flex-start"><span style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:20px">{{k.coins}}</span><span style="color:var(--dim);font-size:12.5px">{{k.tag}}</span></span></span><span style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px;color:var(--a1)">{{k.cta}}</span></button>
@@ -1797,6 +1843,8 @@ lon: 118,
 lat: 14,
 topup: { open: false, last: '' },
 spin: true,
+pro: { on: false },
+today: null,
 sel: null,
 qs: { a: {}, done: false },
 learn: { view: 'globe', city: null, step: 0, qi: 0, picked: null, right: 0, stamps: {}, lessonDone: {}, warn: false, warnKind: 'lock', prev: 'country', coins: 100, paid: {}, seen: {}, gain: 0 }
@@ -1856,6 +1904,8 @@ this._pp.observe(el);
 } catch (e) {}
 }
 componentDidMount() {
+this.coreLoad();
+setTimeout(() => { this._coreReady = true; this.coreSave(); }, 50);
 setTimeout(() => this.gDrawSoon(), 300);
 try { window.addEventListener('resize', () => { if (document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); }); } catch (x) {}
 this._gSun = setInterval(() => { try { if (this.state.gMode !== 'day' && document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); } catch (x) {} }, 60000);
@@ -1923,6 +1973,16 @@ if (s.tab === 'content' && s.cmode === 'learn' && s.learn.view === 'globe' && s.
 }, 60);
 }
 componentDidUpdate(prevProps, prevState) {
+try {
+this.coreSave();
+const S = this.state, P = this._dyPrev || S, n = (o) => Object.keys(o || {}).length;
+this._dyPrev = S;
+if (S.reading && !P.reading) this.todayMark('news');
+if (S.learn && P.learn && (n(S.learn.lessonDone) > n(P.learn.lessonDone) || n(S.learn.stamps) > n(P.learn.stamps))) this.todayMark('globe');
+if (S.sv && P.sv && ((S.sv.round || 0) > (P.sv.round || 0) || (S.sv.over && !P.sv.over))) this.todayMark('game');
+if (n(S.ahCleared) > n(P.ahCleared) || (S.mh && P.mh && n(S.mh.found) > n(P.mh.found))) this.todayMark('game');
+if (S.mf && P.mf && S.mf.launched && !P.mf.launched) this.todayMark('manifest');
+} catch (x) {}
 try { if (document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); } catch (x) {}
 if (!this._srT) { this._srT = setTimeout(() => { this._srT = 0; this.srScan(); }, 250); }
 const pl = (prevState && prevState.learn) || {}, cl = this.state.learn || {};
@@ -2857,6 +2917,82 @@ return true;
 gLat0() {
 const st = this.state, b = st.lat === undefined ? 14 : st.lat;
 return st.gView === 'orbit' ? Math.max(-80, b - 34) : b;
+}
+coreLoad() {
+try {
+const o = JSON.parse(localStorage.getItem('stn_core_v1') || 'null');
+if (!o) return;
+const p = {};
+['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
+if (o.langSet && o.lang) { p.lang = o.lang; p.langSet = true; }
+if (o.learn) p.learn = Object.assign({}, this.state.learn, o.learn);
+this.setState(p);
+} catch (x) {}
+}
+coreSave() {
+if (!this._coreReady) return;
+clearTimeout(this._csT);
+this._csT = setTimeout(() => {
+try {
+const s = this.state, l = s.learn || {};
+localStorage.setItem('stn_core_v1', JSON.stringify({ lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, username: s.username, gMode: s.gMode, gView: s.gView, pro: s.pro, today: s.today, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } }));
+} catch (x) {}
+}, 400);
+}
+todayGet() {
+const k = this.flameKey(), t = this.state.today;
+return t && t.d === k ? t : { d: k, ci: false, t: {}, claimed: false };
+}
+todayMark(key) {
+const t = this.todayGet();
+if (t.t[key]) return;
+this.setState({ today: Object.assign({}, t, { t: Object.assign({}, t.t, { [key]: true }) }) });
+}
+isPro() { return !!(this.state.pro && this.state.pro.on); }
+addCoins(n) { this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + n }) }); }
+dailyVals() {
+const st = this.state, en = st.lang !== 'th', L = (a, b) => (en ? b : a);
+const t = this.todayGet(), pro = this.isPro();
+const go = (patch) => () => { this.sfx('tap'); this.setState(patch); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} };
+const defs = [
+['news', '📰', L('อ่านข่าววันนี้ 1 เรื่อง', 'Read today’s headline'), L('สังคมหรืออังกฤษก็ได้ แล้วตอบคำถาม', 'Social Studies or English, then answer'), go({ tab: 'content', cmode: 'exam', subject: 'social', day: 0, reading: true })],
+['globe', '🌏', L('เรียนบทเรียนบนลูกโลก 1 บท', 'Finish 1 globe lesson'), L('แตะประเทศ เรียน แล้วเก็บแสตมป์', 'Tap a country, learn, collect a stamp'), go({ tab: 'content', cmode: 'learn', learn: Object.assign({}, st.learn, { view: 'globe' }) })],
+['game', '🎮', L('เล่นเกม 1 รอบ', 'Play 1 game round'), L('Survive the Night หรือ Anomaly House', 'Survive the Night or Anomaly House'), go({ tab: 'mission', game: 'survive' })],
+['manifest', '🌠', L('Manifest คืนนี้', 'Manifest tonight'), L('เขียนสิ่งที่อยากให้เกิดขึ้น', 'Write what you want to happen'), go({ tab: 'manifest' })]
+];
+const items = defs.map((d) => { const done = !!t.t[d[0]]; return { icon: done ? '✓' : d[1], title: d[2], sub: d[3], go: d[4], cls: done ? 'dp-item dp-done' : 'dp-item', mark: done ? L('เสร็จแล้ว', 'Done') : L('ไปเลย →', 'Go →') }; });
+const done = items.filter((x, i) => t.t[defs[i][0]]).length;
+const ciN = pro ? 20 : 10, allN = pro ? 60 : 30;
+const fl = st.flame || { count: 0 };
+return {
+title: L('แผนคืนนี้ของคุณ', 'Your plan for tonight'),
+sub: L('ทำครบ 4 อย่าง รับโบนัสเหรียญ และไฟต่อเนื่องไม่ดับ', 'Finish all 4 for a coin bonus and keep your flame alive'),
+items: items,
+count: done + ' / 4',
+barStyle: 'height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .6s;width:' + Math.round(done * 25) + '%',
+flame: '🔥 ' + (fl.count || 0) + ' ' + L('วันติด', (fl.count === 1 ? 'day' : 'days') + ' in a row'),
+ciDone: !!t.ci,
+ciLabel: t.ci ? L('เช็กอินแล้ววันนี้ ✓', 'Checked in today ✓') : L('เช็กอินวันนี้ +' + ciN + ' 🪙', 'Daily check-in +' + ciN + ' 🪙'),
+ciStyle: t.ci ? 'cursor:default;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(61,220,151,0.14);border:1px solid #3DDC97;color:#BFF5DC;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:#FFC83D;border:0;color:#2a1e00;font-family:\'Anuphan\',sans-serif;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,0.3)',
+checkin: () => { const c = this.todayGet(); if (c.ci) return; this.sfx('ok'); this.setState({ today: Object.assign({}, c, { ci: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + ciN }) }); },
+canClaim: done === 4 && !t.claimed,
+claimed: done === 4 && !!t.claimed,
+claimLabel: L('รับโบนัส +' + allN + ' 🪙', 'Claim bonus +' + allN + ' 🪙'),
+claimedText: L('ครบแล้ว! พรุ่งนี้มาต่อกันนะ 🌙', 'All done! See you tomorrow night 🌙'),
+claim: () => { const c = this.todayGet(); if (c.claimed) return; this.sfx('win'); this.setState({ today: Object.assign({}, c, { claimed: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + allN }) }); },
+pro: pro,
+noPro: !pro,
+proTitle: 'Study Night Pro',
+proPitch: L('ปลดล็อกทุกจังหวัดและประเทศฟรี เหรียญรายวันคูณ 2 และช่วยให้ทีมทำโจทย์ใหม่ทุกสัปดาห์', 'Every province and country free, double daily coins, and you help the team write new questions every week.'),
+proPerks: [L('🌏 เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', '🌏 Every province and country free, no coins'), L('🪙 เหรียญเช็กอินและโบนัสรายวัน ×2', '🪙 Double check-in and daily bonus coins'), L('⭐ ป้าย PRO ข้างชื่อ', '⭐ PRO badge next to your coins'), L('💛 ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', '💛 Funds servers and new questions')].map((x) => ({ t: x })),
+proPrice: L('฿59 / เดือน · ราคาตัวอย่าง', '฿59 / month · example price'),
+proCta: L('ดู Pro', 'See Pro'),
+proOpen: () => { this.sfx('tap'); this.setState({ topup: Object.assign({}, this.state.topup, { open: true }) }); },
+proBtn: pro ? L('Pro เปิดอยู่ (ทดลอง) · ปิด', 'Pro is on (demo) · turn off') : L('ลอง Pro ฟรี (โหมดทดลอง)', 'Try Pro free (demo)'),
+proBtnStyle: pro ? 'cursor:pointer;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#FFC83D,#FF8A5C);border:0;color:#2a1000;font-family:\'Anuphan\',sans-serif;font-weight:800;font-size:16px;box-shadow:0 5px 0 rgba(0,0,0,0.3)',
+proToggle: () => { const on = !this.isPro(); this.sfx(on ? 'win' : 'tap'); this.setState({ pro: { on: on, since: on ? new Date().toISOString() : '' } }); },
+proDemo: L('โหมดทดลอง: ยังไม่ตัดเงินจริง เปิด/ปิดได้ตลอด', 'Demo mode: no real charge. Turn it on or off any time.')
+};
 }
 gDrawSoon() {
 if (this._gRaf) return;
@@ -4670,7 +4806,7 @@ const need = Math.max(1, nQ - 1);
 const price = (c) => 40 + c.no * 10;
 const dayNo = Math.floor(Date.now() / 86400000);
 const saleCity = playable[dayNo % playable.length];
-const cost = (c) => (saleCity && c.id === saleCity.id ? Math.round(price(c) / 2) : price(c));
+const cost = (c) => (this.isPro() ? 0 : (saleCity && c.id === saleCity.id ? Math.round(price(c) / 2) : price(c)));
 const cityPct = (c) => {
 if (c.soon) return 0;
 const n = c.steps.length || 1;
@@ -4920,7 +5056,7 @@ chip: gOpen ? LP('เปิดแล้ว', 'Open') : LP('ล็อก', 'Locke
 ask: gOpen ? LP('เข้าไปดูไหม?', 'Come in and take a look?') : LP('ยังล็อกอยู่', 'Still locked'),
 lockedText: LP('ประเทศนี้จะเปิดเมื่อบทเรียนพร้อม ลองแตะประเทศอื่นก่อนนะ', 'This country opens when its unit is ready. Try another one for now.'),
 priceLabel: nbCity ? LP('ค่าเข้า', 'Entry') : LP('ตั๋วบินแต่ละจังหวัด', 'Flight per province'),
-priceValue: nbCity ? LP('ฟรี', 'Free') : gMin + '–' + gMax + ' 🪙',
+priceValue: nbCity ? LP('ฟรี', 'Free') : (this.isPro() ? LP('ฟรีสำหรับ Pro', 'Free with Pro') : gMin + '–' + gMax + ' 🪙'),
 hasSale: gHasSale,
 saleTitle: gHasSale ? ((CP.find((x) => x.id === saleCity.id) || saleCity).prov) + LP(' มีส่วนลดใจดี 50%', ' has a friendly 50% discount') : '',
 saleLine: gHasSale ? price(saleCity) + ' 🪙 → ' + cost(saleCity) + ' 🪙' : '',
@@ -5879,6 +6015,7 @@ cmodes: [{ id: 'learn', label: 'Lessons · Globe', sub: 'Spin the globe, pick a 
 lv: lvx,
 hl: hl,
 topup: tp,
+dy: this.dailyVals(),
 openTopup: () => { this.sfx('tap'); this.setState({ topup: { open: true, last: '' } }); },
 toggleSound: () => this.setState({ sound: !this.state.sound }),
 soundLabel: this.state.sound ? (true ? 'Sound on' : 'เปิดเสียงอยู่') : (true ? 'Sound off' : 'ปิดเสียงอยู่'),
