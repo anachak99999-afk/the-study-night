@@ -385,13 +385,14 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .gv-space .gbox{flex:1 1 auto!important;width:100%;max-width:min(94vw,calc(100vh - 150px),1100px)!important}
 .gv-space .gball::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 60px 8px rgba(110,170,255,.28);pointer-events:none}
 .gv-orbit .gbox{flex:none!important;width:100vw;max-width:none!important;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
-.gv-orbit .gstage{--H:min(74vh,820px);position:relative;height:var(--H);overflow:hidden}
-.gv-orbit .gball{position:absolute!important;width:calc(var(--H) * 2.3);left:50%;top:calc(var(--H) * 0.14);margin-left:calc(var(--H) * -1.15);animation:none!important;transform:rotate(-13deg);transform-origin:50% 50%}
+.gv-orbit .gstage{--H:min(74vh,820px);--W:min(calc(var(--H) * 2.3),140vw);position:relative;height:var(--H);overflow:hidden}
+.gv-orbit .gball{position:absolute!important;width:var(--W);left:50%;top:max(calc(var(--H) * 0.14),calc(var(--H) * 0.97 - var(--W) / 2));margin-left:calc(var(--W) / -2);animation:none!important;transform:rotate(-13deg);transform-origin:50% 50%}
 .gv-orbit .gball::before{content:"";position:absolute;inset:-1.2%;border-radius:50%;box-shadow:0 0 calc(var(--H) * .09) calc(var(--H) * .03) rgba(90,160,255,.55),inset 0 0 calc(var(--H) * .05) rgba(140,200,255,.45);pointer-events:none;z-index:2}
 .gv-orbit .gstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
 .gv-orbit .gshadow{display:none}
 [data-tab]:has(.gv-orbit) .rs-sat,[data-tab]:has(.gv-orbit) .rs-mars{display:none}
-@media (max-width:600px){.gv-orbit .gstage{--H:min(62vh,560px)}.gv-orbit .gball{width:calc(var(--H) * 2.6);margin-left:calc(var(--H) * -1.3)}}
+@media (max-width:1024px){.gv-space .gbox{max-width:min(80vw,calc(100vh - 230px))!important}.gv-orbit .gstage{--H:min(60vh,700px);--W:min(calc(var(--H) * 2.3),115vw)}}
+@media (max-width:600px){.gv-orbit .gstage{--H:min(50vh,420px);--W:125vw}.gv-space .gbox{max-width:min(84vw,calc(100vh - 230px))!important}}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
