@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="th"><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/f16825b4-11ed-4d19-b15a-18d1a572d40a.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/247870f1-864e-4e47-b5c1-fc8c6ff3f14d.js"};</script>
+<script>
+/* Online accounts (Supabase). Fill in both values to turn on sign-in and the server wallet.
+   Supabase > Project Settings > API: "Project URL" and the "anon public" key. Steps: supabase/SETUP-TH.md
+   Left empty, the site runs in device-only demo mode. */
+window.STN_CLOUD = window.STN_CLOUD || { url: '', key: '' };
+</script>
 <meta charset="utf-8">
 <title>The Study Night</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -494,6 +500,25 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .wl-h span:first-child{flex:1;min-width:0}
 .wl-hd{color:var(--dim);font-size:12px}
 .wl-in b{color:#3DDC97}.wl-out b{color:#FF8A7A}
+.au{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.au-tabs{display:flex;gap:6px}
+.au-tab{cursor:pointer;flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:'Anuphan',sans-serif;font-weight:700;font-size:15px}
+.au-on{background:var(--a1);border-color:var(--a1);color:var(--onA)}
+.au label{font-size:13px;color:var(--dim)}
+.au input{box-sizing:border-box;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,0.06);color:var(--text);padding:0 14px;font-size:16px}
+.au-go{cursor:pointer;min-height:50px;border-radius:999px;border:0;background:linear-gradient(90deg,#FFC83D,#FF8A5C);color:#2a1000;font-family:'Anuphan',sans-serif;font-weight:800;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.au-go[disabled]{opacity:.6;cursor:wait}
+.au-link{cursor:pointer;align-self:flex-start;background:none;border:0;color:var(--a1);font-size:14px;text-decoration:underline;padding:6px 0;min-height:36px}
+.au-err{border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;border:1px solid #FF8A7A;background:rgba(255,138,122,.14)}
+.au-info{border-radius:12px;padding:9px 12px;font-size:14px;border:1px solid #5FB4FF;background:rgba(95,180,255,.14)}
+.au-me{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.au-me b{overflow-wrap:anywhere}
+.ad{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;border:1px dashed #FFC83D}
+.ad-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ad-row .ad-who{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.ad-ok,.ad-no{cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;font-weight:800;font-family:'Anuphan',sans-serif}
+.ad-ok{border:0;background:#3DDC97;color:#04261A}.ad-no{background:transparent;border:1px solid #FF8A7A;color:var(--text)}
+.wl-wait b{color:#FFC83D}.wl-rej b{color:var(--dim);text-decoration:line-through}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -1718,6 +1743,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 </div>
 <label for="username" style="font-family:'Anuphan',sans-serif;font-weight:500;font-size:14px;color:var(--dim)">{{t.usernameLabel}}</label>
 <input id="username" type="text" sc-camel-max-length="20" value="{{ username }}" sc-camel-on-change="{{ onUsername }}" style="box-sizing:border-box;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,0.06);color:var(--text);padding:0 16px;font-size:17px">
+<div class="au-me" style="padding-top:6px;border-top:1px solid var(--line)"><span>{{acct.line}}</span><button type="button" class="wl-cancel" sc-camel-on-click="{{ openTopup }}">{{acct.btn}}</button></div>
 </div>
 
 <div style="box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px">
@@ -1796,8 +1822,30 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div role="dialog" aria-label="{{topup.title}}" class="pop" style="width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:24px">{{wl.title}}</div><button type="button" sc-camel-on-click="{{ topup.close }}" aria-label="{{topup.closeLabel}}" style="cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--text);font-size:20px">✕</button></div>
 <div class="wl-bal"><div><div class="wl-k">{{wl.balLabel}}</div><div class="wl-v">{{wl.bal}}</div></div><div class="wl-side"><span>{{wl.coins}}</span><span>{{wl.proLine}}</span></div></div>
+<sc-if value="{{ au.on }}" hint-placeholder-val="{{ false }}">
+<div class="au">
+<sc-if value="{{ au.isIn }}" hint-placeholder-val="{{ false }}"><div class="au-me"><span>{{au.meLabel}} <b>{{au.email}}</b></span><button type="button" class="wl-cancel" sc-camel-on-click="{{ au.logout }}">{{au.logoutLabel}}</button></div></sc-if>
+<sc-if value="{{ au.isOut }}" hint-placeholder-val="{{ true }}">
+<div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px">{{au.title}}</div>
+<div style="font-size:13.5px;line-height:1.5;color:var(--muted)">{{au.why}}</div>
+<div class="au-tabs"><button type="button" class="{{au.inCls}}" sc-camel-on-click="{{ au.toIn }}">{{au.inTab}}</button><button type="button" class="{{au.upCls}}" sc-camel-on-click="{{ au.toUp }}">{{au.upTab}}</button></div>
+<label for="stnEmail">{{au.emailLabel}}</label><input id="stnEmail" type="email" autocomplete="email" inputmode="email" sc-camel-max-length="120">
+<label for="stnPw">{{au.pwLabel}}</label><input id="stnPw" type="password" autocomplete="{{au.pwAuto}}" sc-camel-max-length="72" sc-camel-on-key-down="{{ au.key }}">
+<button type="button" class="au-go" sc-camel-on-click="{{ au.go }}">{{au.goLabel}}</button>
+<button type="button" class="au-link" sc-camel-on-click="{{ au.forgot }}">{{au.forgotLabel}}</button>
+</sc-if>
+<sc-if value="{{ au.isRecover }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px">{{au.recTitle}}</div>
+<label for="stnPw2">{{au.pwNewLabel}}</label><input id="stnPw2" type="password" autocomplete="new-password" sc-camel-max-length="72">
+<button type="button" class="au-go" sc-camel-on-click="{{ au.setPw }}">{{au.setPwLabel}}</button>
+</sc-if>
+<sc-if value="{{ au.hasErr }}" hint-placeholder-val="{{ false }}"><div class="au-err" role="alert">{{au.err}}</div></sc-if>
+<sc-if value="{{ au.hasInfo }}" hint-placeholder-val="{{ false }}"><div class="au-info" role="status">{{au.info}}</div></sc-if>
+</div>
+</sc-if>
 <div class="wl-demo">{{wl.demo}}</div>
-<sc-if value="{{ wl.hasMsg }}" hint-placeholder-val="{{ false }}"><div class="wl-msg">{{wl.msg}}</div></sc-if>
+<sc-if value="{{ wl.hasMsg }}" hint-placeholder-val="{{ false }}"><div class="wl-msg" role="status">{{wl.msg}}</div></sc-if>
+<sc-if value="{{ wl.canUse }}" hint-placeholder-val="{{ true }}">
 <div class="wl-h2">{{wl.topTitle}}</div>
 <sc-if value="{{ wl.isStart }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{wl.amts}}" as="wa" hint-placeholder-count="4"><button type="button" sc-camel-on-click="{{ wa.pick }}" style="{{wa.style}}">{{wa.label}}</button></sc-for></div>
@@ -1811,6 +1859,13 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div class="wl-h2">{{wl.shopTitle}}</div>
 <div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{wl.items}}" as="wi" hint-placeholder-count="5"><button type="button" class="{{wi.cls}}" sc-camel-on-click="{{ wi.buy }}"><span class="wl-ic">{{wi.icon}}</span><span class="wl-tx"><span class="wl-n">{{wi.name}}</span><span class="wl-s">{{wi.sub}}</span></span><span class="wl-p">{{wi.price}}</span></button></sc-for></div>
 <sc-if value="{{ wl.hasHist }}" hint-placeholder-val="{{ false }}"><div class="wl-h2">{{wl.histTitle}}</div><div style="display:flex;flex-direction:column;gap:4px"><sc-for list="{{wl.hist}}" as="wh" hint-placeholder-count="2"><div class="{{wh.cls}}"><span>{{wh.t}}</span><span class="wl-hd">{{wh.d}}</span><b>{{wh.amt}}</b></div></sc-for></div></sc-if>
+</sc-if>
+<sc-if value="{{ wl.isAdmin }}" hint-placeholder-val="{{ false }}">
+<div class="ad"><div class="wl-h2" style="margin:0">{{wl.adTitle}}</div><div style="font-size:12.5px;line-height:1.5;color:var(--dim)">{{wl.adHelp}}</div>
+<sc-if value="{{ wl.adEmpty }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px">{{wl.adNone}}</div></sc-if>
+<sc-for list="{{wl.adRows}}" as="ar" hint-placeholder-count="1"><div class="ad-row"><span class="ad-who">{{ar.who}}<br><span class="wl-hd">{{ar.ref}} · {{ar.d}}</span></span><b>{{ar.amt}}</b><button type="button" class="ad-ok" sc-camel-on-click="{{ ar.ok }}">{{ar.okL}}</button><button type="button" class="ad-no" sc-camel-on-click="{{ ar.no }}">{{ar.noL}}</button></div></sc-for>
+<button type="button" class="wl-cancel" style="align-self:flex-start" sc-camel-on-click="{{ wl.adRefresh }}">{{wl.adRefreshL}}</button></div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -1890,6 +1945,7 @@ cmode: 'learn',
 lon: 118,
 lat: 14,
 topup: { open: false, last: '' },
+cloud: { user: null, bal: 0, tx: [], admin: false, pend: [], mode: 'in', busy: false, err: '', info: '', recover: false, loaded: false },
 spin: true,
 pro: { on: false },
 wallet: { bal: 0, hist: [], step: '', amt: 50, ref: '', parent: false, msg: '' },
@@ -1954,7 +2010,8 @@ this._pp.observe(el);
 }
 componentDidMount() {
 this.coreLoad();
-try { window.addEventListener('pagehide', () => this.coreSaveNow()); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this.coreSaveNow(); }); } catch (x) {}
+this.cloudInit();
+try { window.addEventListener('pagehide', () => { this.coreSaveNow(); if (this._cpT) this.cloudPush(true); }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { this.coreSaveNow(); if (this._cpT) this.cloudPush(true); } }); } catch (x) {}
 setTimeout(() => { this._coreReady = true; this.coreSave(); }, 50);
 setTimeout(() => this.gDrawSoon(), 300);
 try { window.addEventListener('resize', () => { if (document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); }); } catch (x) {}
@@ -2962,6 +3019,7 @@ coreLoad() {
 try {
 const o = JSON.parse(localStorage.getItem('stn_core_v1') || 'null');
 if (!o) return;
+this._coreAt = o.at || ''; this._coreUid = o.uid || '';
 const p = {};
 ['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today', 'wallet'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
 if (o.langSet && o.lang) { p.lang = o.lang; p.langSet = true; p.guideLang = o.lang; }
@@ -2975,13 +3033,14 @@ clearTimeout(this._csT);
 const s0 = this.state;
 if (this._lastW !== s0.wallet || this._lastP !== s0.pro) { this._lastW = s0.wallet; this._lastP = s0.pro; this.coreSaveNow(); return; }
 this._csT = setTimeout(() => this.coreSaveNow(), 400);
+this.cloudPushSoon();
 }
 coreSaveNow() {
 if (!this._coreReady) return;
 {
 try {
 const s = this.state, l = s.learn || {};
-localStorage.setItem('stn_core_v1', JSON.stringify({ lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, username: s.username, gMode: s.gMode, gView: s.gView, pro: s.pro, today: s.today, wallet: s.wallet, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } }));
+localStorage.setItem('stn_core_v1', JSON.stringify({ at: new Date().toISOString(), uid: this._auth && this._auth.user ? this._auth.user.id : '', lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, username: s.username, gMode: s.gMode, gView: s.gView, pro: s.pro, today: s.today, wallet: s.wallet, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } }));
 } catch (x) {}
 }
 }
@@ -2994,6 +3053,213 @@ const t = this.todayGet();
 if (t.t[key]) return;
 this.setState({ today: Object.assign({}, t, { t: Object.assign({}, t.t, { [key]: true }) }) });
 }
+cloudCfg() {
+try { const c = window.STN_CLOUD || {}; return c.url && c.key ? { url: String(c.url).replace(/\/+$/, ''), key: String(c.key) } : null; } catch (x) { return null; }
+}
+authGet() { try { return JSON.parse(localStorage.getItem('stn_auth_v1') || 'null'); } catch (x) { return null; } }
+authPut(s) { this._auth = s || null; try { if (s) localStorage.setItem('stn_auth_v1', JSON.stringify(s)); else localStorage.removeItem('stn_auth_v1'); } catch (x) {} }
+authSess(j) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: j.user.id, email: j.user.email } }; }
+setCloud(p) { this.setState({ cloud: Object.assign({}, this.state.cloud, p) }); }
+async cFetch(path, o) {
+o = o || {};
+const c = this.cloudCfg();
+if (!c) throw new Error('offline');
+let s = this._auth;
+if (o.auth && s && s.expires_at * 1000 < Date.now() + 60000) s = await this.authRefresh();
+if (o.auth && !s) { const e = new Error('signed out'); e.status = 401; throw e; }
+const h = Object.assign({ apikey: c.key, 'Content-Type': 'application/json' }, o.auth ? { Authorization: 'Bearer ' + s.access_token } : /^eyJ/.test(c.key) ? { Authorization: 'Bearer ' + c.key } : {}, o.headers || {});
+const r = await fetch(c.url + path, { method: o.method || 'GET', headers: h, body: o.body !== undefined ? JSON.stringify(o.body) : undefined, keepalive: !!o.keepalive });
+const txt = await r.text();
+let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (x) {}
+if (!r.ok) {
+const e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ('HTTP ' + r.status)); e.status = r.status; e.code = j && (j.error_code || j.code);
+if (o.auth && r.status === 401 && !o.retried) { const n = await this.authRefresh(true); if (n) return this.cFetch(path, Object.assign({}, o, { retried: true })); }
+throw e;
+}
+return j;
+}
+authRefresh(force) {
+const s = this._auth;
+if (!s || !s.refresh_token) return Promise.resolve(null);
+if (!force && s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s);
+if (this._refP) return this._refP;
+this._refP = this.cFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token } })
+.then((j) => { const n = this.authSess(j); this.authPut(n); return n; })
+.catch((e) => { if (e.status === 400 || e.status === 401 || e.status === 403) { this.authGone(); return null; } return s; })
+.then((v) => { this._refP = null; return v; });
+return this._refP;
+}
+authGone() {
+this.authPut(null);
+this.setState({ cloud: Object.assign({}, this.state.cloud, { user: null, bal: 0, tx: [], admin: false, pend: [], loaded: false }), pro: { on: false } });
+}
+rpc(name, args) { return this.cFetch('/rest/v1/rpc/' + name, { method: 'POST', body: args || {}, auth: true }); }
+cErr(e) {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+const m = String((e && e.message) || e || '');
+const map = [
+[/failed to fetch|networkerror|load failed|offline/i, L('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วลองใหม่', 'Could not reach the server. Check your connection and try again.')],
+[/invalid login credentials/i, L('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'Wrong email or password.')],
+[/email not confirmed/i, L('ยังไม่ได้ยืนยันอีเมล เปิดอีเมลแล้วกดลิงก์ยืนยันก่อนนะ', 'Please confirm your email first: open the link we sent you.')],
+[/already (been )?registered|already exists/i, L('อีเมลนี้สมัครไว้แล้ว ลองเข้าสู่ระบบแทน', 'This email already has an account. Sign in instead.')],
+[/password.*(at least|characters|weak)/i, L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'The password needs at least 6 characters.')],
+[/rate limit|too many requests|security purposes/i, L('ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่', 'Too many tries. Wait a moment and try again.')],
+[/not enough balance/i, L('เงินในบัญชีไม่พอ เติมเงินก่อนนะ', 'Not enough in your account. Top up first.')],
+[/too many pending/i, L('มีรายการเติมเงินรอตรวจสอบ 3 รายการแล้ว รอให้ตรวจเสร็จก่อนนะ', 'You already have 3 top-ups waiting. Wait for them to be checked.')],
+[/parent consent/i, L('ติ๊กให้ผู้ปกครองรับทราบก่อนนะ', 'Please tick the parent box first.')],
+[/signed out|jwt|not signed in/i, L('หมดเวลาเข้าสู่ระบบ เข้าสู่ระบบใหม่อีกครั้งนะ', 'Your sign-in expired. Please sign in again.')],
+[/admins only/i, L('เฉพาะผู้ดูแลเท่านั้น', 'Admins only.')],
+[/no pending top-up/i, L('รายการนี้ถูกจัดการไปแล้ว', 'That top-up was already handled.')]
+];
+for (const [re, t] of map) if (re.test(m)) return t;
+return L('เกิดข้อผิดพลาด: ', 'Something went wrong: ') + m.slice(0, 120);
+}
+progOut() {
+const s = this.state, l = s.learn || {};
+return { v: 1, at: new Date().toISOString(), lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, gMode: s.gMode, gView: s.gView, today: s.today, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } };
+}
+progIn(o) {
+const p = {};
+if (!o || !o.v) return p;
+['guideSeen', 'best', 'calm', 'sound', 'theme', 'gMode', 'gView', 'today'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
+if (o.langSet && o.lang) { p.lang = o.lang; p.langSet = true; p.guideLang = o.lang; }
+if (o.learn) { const m = {}; Object.keys(o.learn).forEach((k) => { if (o.learn[k] !== undefined && o.learn[k] !== null) m[k] = o.learn[k]; }); p.learn = Object.assign({}, this.state.learn, m); }
+return p;
+}
+cloudInit() {
+if (!this.cloudCfg()) return;
+this._auth = this.authGet();
+let h = '';
+try { h = window.location.hash || ''; } catch (x) {}
+if (/access_token=/.test(h)) {
+const q = {}; h.replace(/^#/, '').split('&').forEach((kv) => { const i = kv.indexOf('='); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); });
+try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (x) {}
+const tmp = { access_token: q.access_token, refresh_token: q.refresh_token, expires_at: Number(q.expires_at) || Math.floor(Date.now() / 1000) + (Number(q.expires_in) || 3600), user: null };
+this._auth = tmp;
+this.cFetch('/auth/v1/user', { auth: true }).then((u) => {
+this.authPut(Object.assign({}, this._auth, { user: { id: u.id, email: u.email } }));
+const rec = q.type === 'recovery';
+this.setState({ topup: { open: true, last: '' }, cloud: Object.assign({}, this.state.cloud, { user: this._auth.user, recover: rec, info: rec ? '' : (this.state.lang === 'en' ? 'Email confirmed. You are signed in.' : 'ยืนยันอีเมลแล้ว เข้าสู่ระบบเรียบร้อย') }) });
+this.cloudPull(true);
+}).catch(() => { this.authPut(null); });
+return;
+}
+if (this._auth && this._auth.user) { this.setCloud({ user: this._auth.user }); this.cloudPull(true); }
+}
+async cloudPull(first) {
+const u = this._auth && this._auth.user;
+if (!u) return;
+try {
+const rows = await this.cFetch('/rest/v1/profiles?select=display_name,progress,balance,plus_until&id=eq.' + encodeURIComponent(u.id), { auth: true });
+const tx = await this.cFetch('/rest/v1/wallet_tx?select=kind,amount,item,ref,status,created_at&order=created_at.desc&limit=20', { auth: true });
+let admin = false; try { admin = (await this.rpc('is_admin')) === true; } catch (x) {}
+if (!this._auth || !this._auth.user || this._auth.user.id !== u.id) return;
+const p = (rows && rows[0]) || {};
+const patch = {
+cloud: Object.assign({}, this.state.cloud, { user: u, bal: p.balance || 0, tx: tx || [], admin: admin, loaded: true }),
+pro: p.plus_until ? { on: true, until: p.plus_until } : { on: false }
+};
+let push = false;
+if (first) {
+const mine = this._coreUid === u.id && this._coreAt && p.progress && p.progress.at && this._coreAt > p.progress.at;
+if (p.progress && p.progress.v && !mine) { Object.assign(patch, this.progIn(p.progress)); if (p.display_name) patch.username = p.display_name; }
+else push = true;
+}
+this.setState(patch);
+if (push) setTimeout(() => this.cloudPush(), 300);
+if (admin) this.adminLoad();
+} catch (e) { this.setCloud({ err: this.cErr(e) }); }
+}
+cloudPushSoon() {
+if (!this._auth || !this._auth.user || !this.cloudCfg()) return;
+clearTimeout(this._cpT);
+this._cpT = setTimeout(() => this.cloudPush(), 2500);
+}
+cloudPush(keep) {
+const u = this._auth && this._auth.user;
+if (!u || !this.cloudCfg()) return;
+clearTimeout(this._cpT);
+const name = String(this.state.username || 'Player01').trim().slice(0, 40) || 'Player01';
+this.cFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(u.id), { method: 'PATCH', auth: true, keepalive: !!keep, headers: { Prefer: 'return=minimal' }, body: { display_name: name, progress: this.progOut(), updated_at: new Date().toISOString() } }).catch(() => {});
+}
+async authDo(mode) {
+const st = this.state, en = st.lang === 'en', L = (a, b) => (en ? b : a);
+if (st.cloud.busy) return;
+const v = (id) => { try { return (document.getElementById(id) || {}).value || ''; } catch (x) { return ''; } };
+const em = v('stnEmail').trim(), pw = v('stnPw');
+if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { this.setCloud({ err: L('ใส่อีเมลให้ถูกต้องก่อนนะ', 'Please enter a valid email.'), info: '' }); return; }
+if (mode !== 'forgot' && pw.length < 6) { this.setCloud({ err: L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'The password needs at least 6 characters.'), info: '' }); return; }
+this.setCloud({ busy: true, err: '', info: '' });
+try {
+if (mode === 'forgot') {
+await this.cFetch('/auth/v1/recover', { method: 'POST', body: { email: em } });
+this.setCloud({ busy: false, info: L('ถ้ามีบัญชีนี้ เราส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ ' + em + ' แล้ว', 'If this account exists, a reset link is on its way to ' + em) });
+return;
+}
+let j;
+if (mode === 'up') {
+j = await this.cFetch('/auth/v1/signup', { method: 'POST', body: { email: em, password: pw } });
+if (!j || !j.access_token) { this.setCloud({ busy: false, mode: 'in', info: L('สมัครแล้ว! เปิดอีเมล ' + em + ' แล้วกดลิงก์ยืนยัน จากนั้นกลับมาเข้าสู่ระบบ', 'Account created! Open the email sent to ' + em + ', tap the link, then sign in.') }); return; }
+} else {
+j = await this.cFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: em, password: pw } });
+}
+this.authPut(this.authSess(j));
+this.sfx('win');
+this.setCloud({ busy: false, user: this._auth.user, info: '', err: '' });
+await this.cloudPull(true);
+} catch (e) { this.setCloud({ busy: false, err: this.cErr(e) }); }
+}
+async authSetPw() {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+let pw = ''; try { pw = (document.getElementById('stnPw2') || {}).value || ''; } catch (x) {}
+if (pw.length < 6) { this.setCloud({ err: L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'The password needs at least 6 characters.') }); return; }
+this.setCloud({ busy: true, err: '' });
+try { await this.cFetch('/auth/v1/user', { method: 'PUT', auth: true, body: { password: pw } }); this.setCloud({ busy: false, recover: false, info: L('ตั้งรหัสผ่านใหม่แล้ว ✓', 'New password saved ✓') }); }
+catch (e) { this.setCloud({ busy: false, err: this.cErr(e) }); }
+}
+authOut() {
+this.cloudPush(true);
+const s = this._auth;
+if (s) this.cFetch('/auth/v1/logout', { method: 'POST', auth: true }).catch(() => {});
+setTimeout(() => this.authGone(), 0);
+this.sfx('tap');
+}
+async adminLoad() {
+try { const r = await this.rpc('admin_pending'); this.setCloud({ pend: r || [] }); } catch (e) { this.setCloud({ pend: [] }); }
+}
+async adminDecide(ref, ok) {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+try {
+const r = await this.rpc('admin_decide', { p_ref: ref, p_ok: ok });
+this.sfx(ok ? 'win' : 'tap');
+this.setState({ wallet: Object.assign({}, this.state.wallet, { msg: (ok ? L('ยืนยันแล้ว: ', 'Confirmed: ') : L('ปฏิเสธแล้ว: ', 'Rejected: ')) + ref + ' · ฿' + (r && r.amount) }) });
+} catch (e) { this.setState({ wallet: Object.assign({}, this.state.wallet, { msg: this.cErr(e) }) }); }
+this.adminLoad();
+this.cloudPull();
+}
+authVals() {
+const st = this.state, en = st.lang === 'en', L = (a, b) => (en ? b : a);
+const c = st.cloud || {}, on = !!this.cloudCfg(), isIn = on && !!c.user, rec = isIn && !!c.recover, up = c.mode === 'up';
+return {
+on: on, isIn: isIn && !rec, isOut: on && !isIn, isRecover: rec,
+meLabel: L('เข้าสู่ระบบเป็น', 'Signed in as'), email: c.user ? c.user.email : '',
+logoutLabel: L('ออกจากระบบ', 'Sign out'), logout: () => this.authOut(),
+title: L('บัญชีออนไลน์', 'Your online account'),
+why: L('เข้าสู่ระบบเพื่อเติมเงิน ใช้ Plus และเก็บความคืบหน้าไว้ใช้ได้ทุกเครื่อง', 'Sign in to top up, use Plus and keep your progress on every device.'),
+inTab: L('เข้าสู่ระบบ', 'Sign in'), upTab: L('สมัครสมาชิก', 'Create account'),
+inCls: up ? 'au-tab' : 'au-tab au-on', upCls: up ? 'au-tab au-on' : 'au-tab',
+toIn: () => this.setCloud({ mode: 'in', err: '', info: '' }), toUp: () => this.setCloud({ mode: 'up', err: '', info: '' }),
+emailLabel: L('อีเมล', 'Email'), pwLabel: up ? L('ตั้งรหัสผ่าน (อย่างน้อย 6 ตัว)', 'Choose a password (6+ characters)') : L('รหัสผ่าน', 'Password'),
+pwAuto: up ? 'new-password' : 'current-password',
+goLabel: c.busy ? L('กำลังดำเนินการ…', 'Working…') : (up ? L('สมัครสมาชิก', 'Create account') : L('เข้าสู่ระบบ', 'Sign in')),
+go: () => this.authDo(up ? 'up' : 'in'),
+key: (e) => { if (e && e.key === 'Enter') { try { e.preventDefault(); } catch (x) {} this.authDo(up ? 'up' : 'in'); } },
+forgotLabel: L('ลืมรหัสผ่าน?', 'Forgot password?'), forgot: () => this.authDo('forgot'),
+recTitle: L('ตั้งรหัสผ่านใหม่', 'Set a new password'), pwNewLabel: L('รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)', 'New password (6+ characters)'),
+setPwLabel: c.busy ? L('กำลังบันทึก…', 'Saving…') : L('บันทึกรหัสผ่านใหม่', 'Save new password'), setPw: () => this.authSetPw(),
+hasErr: !!c.err, err: c.err || '', hasInfo: !!c.info, info: c.info || ''
+};
+}
 isPro() { const p = this.state.pro; return !!(p && p.on && (!p.until || new Date(p.until).getTime() > Date.now())); }
 walletVals() {
 const st = this.state, en = st.lang !== 'th', L = (a, b) => (en ? b : a);
@@ -3004,6 +3270,8 @@ const fmtD = (iso) => { try { return new Date(iso).toLocaleDateString(en ? 'en-G
 const addHist = (h, amt, label) => [{ a: amt, t: label, at: new Date().toISOString() }].concat(h || []).slice(0, 20);
 const chip = (on) => 'cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:16px;' + (on ? 'background:var(--a1);color:var(--onA);border:1px solid var(--a1)' : 'background:var(--glass);color:var(--text);border:1px solid var(--line)');
 const amts = [20, 50, 100, 300].map((a) => ({ label: baht(a), style: chip(w.amt === a), pick: () => { this.sfx('tap'); setW({ amt: a, step: '', msg: '' }); } }));
+const c = st.cloud || {}, cloudOn = !!this.cloudCfg(), cl = cloudOn && !!c.user;
+if (cl) w.bal = c.bal || 0;
 const pro = this.isPro(), p = st.pro || {};
 const SEASON_END = '2027-03-15T23:59:00+07:00';
 const items = [
@@ -3014,6 +3282,7 @@ const items = [
 { id: 'c400', icon: '💎', name: L('400 เหรียญ', '400 coins'), sub: L('คุ้มสุด', 'Best value'), price: 99, coins: 400 }
 ].map((it) => ({ icon: it.icon, name: it.name, sub: it.sub, price: baht(it.price), cls: w.bal >= it.price ? 'wl-item' : 'wl-item wl-short',
 buy: () => {
+if (cl) { this.cloudBuy(it); return; }
 const w0 = Object.assign({}, w, this.state.wallet || {});
 if ((w0.bal || 0) < it.price) { this.sfx('bad'); this.setState({ wallet: Object.assign({}, w0, { msg: L('เงินในบัญชีไม่พอ เติมเงินก่อนนะ (ขาดอีก ' + baht(it.price - (w0.bal || 0)) + ')', 'Not enough in your account. Top up first (' + baht(it.price - (w0.bal || 0)) + ' short).') }) }); return; }
 const patch = { wallet: Object.assign({}, w0, { bal: w0.bal - it.price, hist: addHist(w0.hist, -it.price, it.name), msg: L('ซื้อ ', 'Bought ') + it.name + L(' แล้ว', '') + ' ✓' }) };
@@ -3039,22 +3308,60 @@ isStart: w.step !== 'pay',
 isPay: w.step === 'pay',
 startLabel: L('เติมเงิน ', 'Top up ') + baht(w.amt),
 startStyle: 'cursor:pointer;min-height:50px;border-radius:999px;border:0;font-family:\'Anuphan\',sans-serif;font-weight:800;font-size:17px;' + (w.parent ? 'background:linear-gradient(90deg,#FFC83D,#FF8A5C);color:#2a1000;box-shadow:0 5px 0 rgba(0,0,0,0.3)' : 'background:rgba(255,255,255,0.1);color:var(--dim);cursor:not-allowed'),
-start: () => { if (!w.parent) { this.sfx('bad'); setW({ msg: L('ติ๊กให้ผู้ปกครองรับทราบก่อนนะ', 'Please tick the parent box first') }); return; } this.sfx('tap'); setW({ step: 'pay', ref: 'SN' + Math.random().toString(36).slice(2, 7).toUpperCase(), msg: '' }); },
+start: () => { if (cl && w.parent) { this.cloudTopup(w.amt); return; } if (!w.parent) { this.sfx('bad'); setW({ msg: L('ติ๊กให้ผู้ปกครองรับทราบก่อนนะ', 'Please tick the parent box first') }); return; } this.sfx('tap'); setW({ step: 'pay', ref: 'SN' + Math.random().toString(36).slice(2, 7).toUpperCase(), msg: '' }); },
 payAmt: baht(w.amt), payRef: w.ref,
 payTitle: L('สแกนจ่ายด้วยแอปธนาคาร', 'Scan with your banking app'),
 qrNote: L('QR พร้อมเพย์จะแสดงตรงนี้ เมื่อเชื่อมบัญชีรับเงินแล้ว', 'The PromptPay QR shows here once a receiving account is connected'),
 paySteps: L('1) สแกน QR และโอน ' + baht(w.amt) + ' · 2) ใส่รหัสอ้างอิง ' + w.ref + ' ในบันทึกช่วยจำ · 3) กด "โอนแล้ว"', '1) Scan and pay ' + baht(w.amt) + ' · 2) Put reference ' + w.ref + ' in the memo · 3) Tap "I have paid"'),
-paidLabel: L('โอนแล้ว (โหมดทดลอง: เติมให้ทันที)', 'I have paid (demo: adds it now)'),
-paid: () => { const w0 = Object.assign({}, w, this.state.wallet || {}); this.sfx('win'); this.setState({ wallet: Object.assign({}, w0, { bal: (w0.bal || 0) + w0.amt, step: '', hist: addHist(w0.hist, w0.amt, L('เติมเงิน', 'Top-up') + ' · ' + w0.ref), msg: L('เติมเงิน ', 'Added ') + baht(w0.amt) + L(' เข้าบัญชีแล้ว ✓', ' to your account ✓') }) }); },
-cancelLabel: L('ยกเลิก', 'Cancel'), cancel: () => setW({ step: '' }),
+paidLabel: cl ? L('แจ้งว่าโอนแล้ว', 'I have paid') : L('โอนแล้ว (โหมดทดลอง: เติมให้ทันที)', 'I have paid (demo: adds it now)'),
+paid: () => { if (cl) { this.sfx('tap'); setW({ step: '', msg: L('ได้รับแจ้งแล้ว ผู้ดูแลจะตรวจยอดโอน แล้วเงินจะเข้าบัญชี (รหัส ' + w.ref + ')', 'Thanks! An admin will check the transfer, then the money arrives (ref ' + w.ref + ')') }); this.cloudPull(); return; } const w0 = Object.assign({}, w, this.state.wallet || {}); this.sfx('win'); this.setState({ wallet: Object.assign({}, w0, { bal: (w0.bal || 0) + w0.amt, step: '', hist: addHist(w0.hist, w0.amt, L('เติมเงิน', 'Top-up') + ' · ' + w0.ref), msg: L('เติมเงิน ', 'Added ') + baht(w0.amt) + L(' เข้าบัญชีแล้ว ✓', ' to your account ✓') }) }); },
+cancelLabel: L('ยกเลิก', 'Cancel'), cancel: () => { if (cl && w.ref) this.rpc('cancel_topup', { p_ref: w.ref }).then(() => this.cloudPull(), () => {}); setW({ step: '' }); },
 shopTitle: L('2. ใช้เงินในบัญชี', '2. Spend your balance'),
 items: items,
 hasMsg: !!w.msg, msg: w.msg,
 histTitle: L('ประวัติล่าสุด', 'Recent activity'),
-hasHist: (w.hist || []).length > 0,
-hist: (w.hist || []).slice(0, 6).map((h) => ({ amt: (h.a > 0 ? '+' : '−') + baht(Math.abs(h.a)), t: h.t, d: fmtD(h.at), cls: h.a > 0 ? 'wl-h wl-in' : 'wl-h wl-out' })),
-demo: L('โหมดทดลอง: ยังไม่ได้เชื่อมระบบรับเงินจริง ไม่มีการตัดเงิน ยอดเงินเก็บไว้ในเครื่องนี้เท่านั้น', 'Demo mode: no real payment is connected and nothing is charged. The balance is kept on this device only.')
+hasHist: cl ? (c.tx || []).length > 0 : (w.hist || []).length > 0,
+hist: cl ? (c.tx || []).filter((h) => h.status !== 'cancelled').slice(0, 6).map((h) => {
+const nm = { topup: L('เติมเงิน', 'Top-up'), plus30: L('Plus 30 วัน', 'Plus · 30 days'), season: L('บัตรฤดูสอบ TCAS70', 'TCAS70 season pass'), c50: L('50 เหรียญ', '50 coins'), c150: L('150 เหรียญ', '150 coins'), c400: L('400 เหรียญ', '400 coins') }[h.item] || h.item;
+const wait = h.status === 'pending', rej = h.status === 'rejected';
+return { amt: (h.amount > 0 ? '+' : '−') + baht(Math.abs(h.amount)), t: nm + (h.ref ? ' · ' + h.ref : '') + (wait ? L(' · รอตรวจสอบ', ' · waiting for check') : rej ? L(' · ไม่ผ่าน', ' · rejected') : ''), d: fmtD(h.created_at), cls: wait ? 'wl-h wl-wait' : rej ? 'wl-h wl-rej' : h.amount > 0 ? 'wl-h wl-in' : 'wl-h wl-out' };
+}) : (w.hist || []).slice(0, 6).map((h) => ({ amt: (h.a > 0 ? '+' : '−') + baht(Math.abs(h.a)), t: h.t, d: fmtD(h.at), cls: h.a > 0 ? 'wl-h wl-in' : 'wl-h wl-out' })),
+canUse: !cloudOn || cl,
+isAdmin: cl && !!c.admin,
+adTitle: L('ผู้ดูแล: รอยืนยันการโอน', 'Admin: transfers to check'),
+adHelp: L('เปิดแอปธนาคาร ดูว่ามียอดเข้าตรงกับจำนวนเงินและรหัสอ้างอิง แล้วค่อยกดยืนยัน เงินจะเข้าบัญชีผู้ใช้ทันที', 'Open your bank app, match the amount and reference, then confirm. The money goes to the user right away.'),
+adEmpty: !(c.pend || []).length, adNone: L('ไม่มีรายการรอตรวจ', 'Nothing waiting'),
+adRows: (c.pend || []).map((r) => ({ who: (r.display_name || '') + ' · ' + (r.email || ''), ref: r.ref, d: fmtD(r.created_at), amt: baht(r.amount), okL: L('✓ ยืนยัน', '✓ Confirm'), noL: L('✕ ปฏิเสธ', '✕ Reject'), ok: () => this.adminDecide(r.ref, true), no: () => this.adminDecide(r.ref, false) })),
+adRefreshL: L('↻ โหลดใหม่', '↻ Refresh'), adRefresh: () => { this.adminLoad(); this.cloudPull(); },
+demo: cl ? L('บัญชีออนไลน์: ยอดเงินเก็บบนเซิร์ฟเวอร์ ใช้ได้ทุกเครื่องที่เข้าสู่ระบบ เงินจะเข้าหลังผู้ดูแลตรวจยอดโอนแล้ว', 'Online account: your balance is kept on the server for every device you sign in on. Top-ups arrive once an admin has checked the transfer.') : cloudOn ? L('เข้าสู่ระบบก่อน จึงจะเติมเงินและซื้อได้', 'Sign in first to top up and buy.') : L('โหมดทดลอง: ยังไม่ได้เชื่อมระบบรับเงินจริง ไม่มีการตัดเงิน ยอดเงินเก็บไว้ในเครื่องนี้เท่านั้น', 'Demo mode: no real payment is connected and nothing is charged. The balance is kept on this device only.')
 };
+}
+async cloudTopup(amt) {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+const w0 = Object.assign({}, this.state.wallet || {});
+if (this._tuBusy) return; this._tuBusy = true;
+try {
+const r = await this.rpc('request_topup', { p_amount: amt, p_parent: true });
+this.sfx('tap');
+this.setState({ wallet: Object.assign({}, this.state.wallet, { step: 'pay', ref: r.ref, amt: r.amount, msg: '' }) });
+this.cloudPull();
+} catch (e) { this.sfx('bad'); this.setState({ wallet: Object.assign({}, w0, { msg: this.cErr(e) }) }); }
+this._tuBusy = false;
+}
+async cloudBuy(it) {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+const c = this.state.cloud || {};
+if ((c.bal || 0) < it.price) { this.sfx('bad'); this.setState({ wallet: Object.assign({}, this.state.wallet, { msg: L('เงินในบัญชีไม่พอ เติมเงินก่อนนะ (ขาดอีก ฿' + (it.price - (c.bal || 0)) + ')', 'Not enough in your account. Top up first (฿' + (it.price - (c.bal || 0)) + ' short).') }) }); return; }
+if (this._buyBusy) return; this._buyBusy = true;
+try {
+const r = await this.rpc('buy_item', { p_item: it.id });
+const patch = { cloud: Object.assign({}, this.state.cloud, { bal: r.balance }), pro: r.plus_until ? { on: true, until: r.plus_until } : { on: false }, wallet: Object.assign({}, this.state.wallet, { msg: L('ซื้อ ', 'Bought ') + it.name + L(' แล้ว', '') + ' ✓' }) };
+if (r.added_coins) patch.learn = Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + r.added_coins });
+this.sfx('win'); this.setState(patch);
+this.cloudPushSoon();
+this.cloudPull();
+} catch (e) { this.sfx('bad'); this.setState({ wallet: Object.assign({}, this.state.wallet, { msg: this.cErr(e) }) }); this.cloudPull(); }
+this._buyBusy = false;
 }
 addCoins(n) { this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + n }) }); }
 dailyVals() {
@@ -6162,6 +6469,8 @@ lv: lvx,
 hl: hl,
 topup: tp,
 wl: this.walletVals(),
+au: this.authVals(),
+acct: (() => { const c = this.state.cloud || {}, on = !!this.cloudCfg(); return { line: !on ? LU('บัญชีออนไลน์ยังไม่เปิด: ข้อมูลเก็บในเครื่องนี้', 'Online accounts are off: data stays on this device') : c.user ? LU('บัญชีออนไลน์: ', 'Online account: ') + c.user.email : LU('ยังไม่ได้เข้าสู่ระบบ: ข้อมูลเก็บในเครื่องนี้', 'Not signed in: data stays on this device'), btn: c.user || !on ? LU('กระเป๋าเงิน', 'Wallet') : LU('เข้าสู่ระบบ / สมัคร', 'Sign in / sign up') }; })(),
 zv: 'zoomveil' + (this.state.gZoom === 1 ? ' zv1' : this.state.gZoom === 2 ? ' zv2' : ''),
 hx: { welcome: en ? 'Welcome to' : 'ยินดีต้อนรับสู่', c1: en ? 'Social Studies + English' : 'สังคมศึกษา + ภาษาอังกฤษ', c2: en ? 'Kids and teens' : 'สำหรับเด็กและวัยรุ่น', c3: en ? 'No ranking, no bullying' : 'ไม่จัดอันดับ ไม่มีการบูลลี่', sponsor: en ? 'Sponsor or hire us' : 'สนับสนุน หรือจ้างทีมเรา', sponsorSub: en ? 'Partnerships · Custom projects' : 'พาร์ตเนอร์ · งานสั่งทำ', souvTitle: en ? 'Souvenir collection' : 'สะสมของที่ระลึก', souvSub: en ? 'Earn points to collect souvenirs: pass a city +10, save a note +5, finish a review +3. You have ' + (this.state.pts || 0) + ' pts.' : 'สะสมแต้มเพื่อแลกของที่ระลึก: ผ่านเมือง +10 บันทึกโน้ต +5 ทบทวนจบ +3 ตอนนี้คุณมี ' + (this.state.pts || 0) + ' แต้ม' },
 dy: this.dailyVals(),
