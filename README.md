@@ -15,8 +15,9 @@ With no keys filled in, the site runs in device-only demo mode, as it does insid
 
 ## Type
 
-- Headings: Noto Serif Thai. Long reading text (passages, questions, policies, form fields): IBM Plex Sans Thai Looped. Buttons and labels: Anuphan. All are self-hosted in `assets/fonts` and `assets/`.
+- Headings, buttons and labels: Anuphan. Longer reading text (passages, questions, policies, form fields): Sarabun, the modern Google Fonts cut of TH Sarabun. Both are self-hosted in `assets/` and `assets/fonts`.
 - Thai text uses no negative letter-spacing, at most 0.02em positive, and line-height of at least 1.3 for headings and 1.75 for body so stacked vowels and tone marks never clip.
+- Correct answers and rewards throw confetti; it and the other animations switch off when the device asks for reduced motion.
 
 ## Hosting files
 
