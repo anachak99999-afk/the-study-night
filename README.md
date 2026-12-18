@@ -11,3 +11,14 @@ With no keys filled in, the site runs in device-only demo mode, as it does insid
 - `assets/content/exam.js` holds the 14 days of exam passages (social studies in Thai, English with Thai notes), 6 O-NET / A-Level style questions each. Day 0 is today, day 1 yesterday, and so on.
 - `assets/content/missions.js` holds extra Survive the Night events (each game draws 10 at random) and Anomaly House nights 8 to 14.
 - If either file is missing, the page falls back to the smaller built-in set.
+- `assets/content/legal.js` holds the privacy policy and the terms and refund policy (Thai and English), shown under Account › Data and policies. It is a starting draft: have it checked against Thai law (PDPA, consumer protection) before relying on it, and change `updated` whenever you edit it.
+
+## Type
+
+- Headings: Noto Serif Thai. Long reading text (passages, questions, policies, form fields): IBM Plex Sans Thai Looped. Buttons and labels: Anuphan. All are self-hosted in `assets/fonts` and `assets/`.
+- Thai text uses no negative letter-spacing, at most 0.02em positive, and line-height of at least 1.3 for headings and 1.75 for body so stacked vowels and tone marks never clip.
+
+## Hosting files
+
+- `manifest.webmanifest` and `assets/icons/` let phones add the site to the home screen. `sw.js` keeps a copy for offline use; it only registers on a real host.
+- `404.html` sends lost visitors home, and `robots.txt` keeps setup folders out of search. Add a `sitemap.xml` once the site has its own domain.
