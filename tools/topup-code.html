@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สร้างรหัสเติมเงิน · The Study Night</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0d2a;color:#f3f4ff;font:16px/1.55 'Anuphan',system-ui,sans-serif;display:flex;justify-content:center;padding:28px 16px}
+main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;line-height:1.2}
+p{margin:0;color:#b8bce0;font-size:14.5px}
+label{font-size:14px;color:#b8bce0}
+input,select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;padding:0 14px;font-size:18px;font-family:inherit}
+#ref{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.out{margin-top:6px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#2B2F7A,#6B3A5E);text-align:center}
+.code{font:800 40px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#FFC83D}
+button{cursor:pointer;min-height:48px;border-radius:999px;border:0;background:#FFC83D;color:#2a1000;font:800 16px 'Anuphan',sans-serif;padding:0 22px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+.warn{font-size:13px;color:#ffb3a7}
+</style>
+</head>
+<body>
+<main>
+<h1>สร้างรหัสเติมเงิน</h1>
+<p>สำหรับผู้ดูแล: ตรวจสลิปที่ผู้ใช้ส่งมาทาง LINE ให้ยอดเงินเข้าจริงก่อน แล้วใส่รหัสอ้างอิงกับยอดเงินด้านล่าง จากนั้นส่งรหัสที่ได้กลับไปให้ผู้ใช้</p>
+<label for="ref">รหัสอ้างอิง (ขึ้นต้นด้วย SN)</label>
+<input id="ref" placeholder="SN1A2B3C" maxlength="8" autocomplete="off">
+<label for="amt">ยอดเงินที่โอนเข้ามา</label>
+<select id="amt"><option>20</option><option selected>50</option><option>100</option><option>300</option></select>
+<div class="out" aria-live="polite"><div style="font-size:13px;opacity:.8">รหัสเติมเงิน</div><div class="code" id="code">—</div></div>
+<button type="button" id="copy">คัดลอกรหัส</button>
+<p class="warn">ใช้ได้เฉพาะเว็บที่ยังไม่ได้เชื่อม Supabase เท่านั้น เมื่อเปิดบัญชีออนไลน์แล้ว ให้กดยืนยันในกล่องผู้ดูแลแทน</p>
+</main>
+<script>
+{
+  const h = (str, seed) => { let x = seed >>> 0; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
+  const topupCode = (ref, amt) => {
+    const m = 'stn-topup-v1|' + String(ref).toUpperCase() + '|' + Number(amt);
+    const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let a = h(m, 2166136261), b = h(m, 374761393), out = '';
+    for (let i = 0; i < 4; i++) { out += A[a % 31]; a = Math.floor(a / 31); }
+    for (let i = 0; i < 4; i++) { out += A[b % 31]; b = Math.floor(b / 31); }
+    return out;
+  };
+  const ref = document.getElementById('ref'), amt = document.getElementById('amt'), code = document.getElementById('code'), copy = document.getElementById('copy');
+  const draw = () => { const r = ref.value.trim().toUpperCase(); code.textContent = /^SN[0-9A-F]{6}$/.test(r) ? topupCode(r, amt.value) : '—'; };
+  ref.addEventListener('input', draw); amt.addEventListener('change', draw);
+  copy.addEventListener('click', () => {
+    if (code.textContent === '—') return;
+    navigator.clipboard.writeText(code.textContent).then(() => { copy.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => (copy.textContent = 'คัดลอกรหัส'), 1500); }, () => {});
+  });
+}
+</script>
+</body>
+</html>

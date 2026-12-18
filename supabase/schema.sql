@@ -33,6 +33,7 @@ create table if not exists public.wallet_tx (
   decided_at  timestamptz,
   decided_by  uuid
 );
+alter table public.wallet_tx add column if not exists slip_path text;
 create index if not exists wallet_tx_user_idx on public.wallet_tx (user_id, created_at desc);
 create index if not exists wallet_tx_pending_idx on public.wallet_tx (status) where status = 'pending';
 
@@ -105,6 +106,17 @@ begin
    where ref = p_ref and user_id = auth.uid() and status = 'pending';
 end $$;
 
+create or replace function public.attach_slip(p_ref text, p_path text) returns void
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+  if p_path is null or p_path not like uid::text || '/%' then raise exception 'bad slip path'; end if;
+  update public.wallet_tx set slip_path = p_path
+   where ref = p_ref and user_id = uid and status = 'pending';
+  if not found then raise exception 'no pending top-up with that ref'; end if;
+end $$;
+
 create or replace function public.buy_item(p_item text) returns json
 language plpgsql security definer set search_path = public as $$
 declare
@@ -153,13 +165,14 @@ end $$;
 
 -- ---------- admin functions ----------
 
+drop function if exists public.admin_pending();
 create or replace function public.admin_pending()
-returns table (ref text, amount int, created_at timestamptz, email text, display_name text)
+returns table (ref text, amount int, created_at timestamptz, email text, display_name text, slip_path text)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'admins only'; end if;
   return query
-    select t.ref, t.amount, t.created_at, u.email::text, p.display_name
+    select t.ref, t.amount, t.created_at, u.email::text, p.display_name, t.slip_path
       from public.wallet_tx t
       join public.profiles p on p.id = t.user_id
       join auth.users u on u.id = t.user_id
@@ -184,11 +197,25 @@ begin
 end $$;
 
 revoke execute on function public.is_admin(), public.request_topup(integer, boolean), public.cancel_topup(text),
-  public.buy_item(text), public.admin_pending(), public.admin_decide(text, boolean), public.handle_new_user()
+  public.buy_item(text), public.admin_pending(), public.admin_decide(text, boolean), public.handle_new_user(),
+  public.attach_slip(text, text)
   from public, anon;
 grant execute on function public.is_admin(), public.request_topup(integer, boolean), public.cancel_topup(text),
-  public.buy_item(text), public.admin_pending(), public.admin_decide(text, boolean)
+  public.buy_item(text), public.admin_pending(), public.admin_decide(text, boolean),
+  public.attach_slip(text, text)
   to authenticated;
+
+-- ---------- transfer slips (Supabase Storage, private bucket) ----------
+-- Each user uploads only into a folder named after their own id; only they and admins can open the files.
+
+insert into storage.buckets (id, name, public) values ('slips', 'slips', false) on conflict (id) do nothing;
+
+drop policy if exists "slips: upload own" on storage.objects;
+create policy "slips: upload own" on storage.objects for insert to authenticated
+  with check (bucket_id = 'slips' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "slips: read own or admin" on storage.objects;
+create policy "slips: read own or admin" on storage.objects for select to authenticated
+  using (bucket_id = 'slips' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
 
 -- ---------- make yourself admin (run once, after you have signed up on the site) ----------
 -- insert into public.admins (user_id) select id from auth.users where email = 'YOUR-EMAIL-HERE';
