@@ -337,6 +337,12 @@ circle{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes launchUp2{0%{opacity:0;transform:translate(0,0) rotate(16deg)}6%{opacity:.85}60%{opacity:.85}100%{opacity:0;transform:translate(220px,-110vh) rotate(16deg)}}
 .fxi{position:absolute}
 @keyframes fxDown{from{transform:translateY(-6vh)}to{transform:translateY(112vh)}}
+@keyframes fxSnow{0%{transform:translate(0,-6vh)}25%{transform:translate(18px,22vh)}50%{transform:translate(-10px,50vh)}75%{transform:translate(14px,80vh)}100%{transform:translate(0,112vh)}}
+@keyframes fxAurora{from{transform:translateX(-6%) skewY(-3deg);opacity:.7}to{transform:translateX(6%) skewY(2deg);opacity:1}}
+@keyframes fxBokeh{from{transform:translate(0,0) scale(1);opacity:.55}to{transform:translate(26px,-34px) scale(1.15);opacity:1}}
+@keyframes fxPop{0%{transform:scale(.1);opacity:0}3%{opacity:1}22%{transform:scale(1.2);opacity:0}100%{transform:scale(1.2);opacity:0}}
+:root{--hdrH:54px}@media (max-width:600px){:root{--hdrH:94px}}
+@keyframes fxBulb{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes fxUp{from{transform:translateY(0)}to{transform:translateY(-125vh)}}
 @keyframes fxFly{from{transform:translateX(-12vw)}to{transform:translateX(118vw)}}
 @keyframes fxBurst{0%{transform:scale(0);opacity:0}6%{opacity:1}40%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
@@ -2334,7 +2340,7 @@ return 'url(data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27').
 spaceVals(id) {
 if (!this._st) this._st = { s1: this.starTile(5, 70, 360, 1.1), s2: this.starTile(9, 36, 560, 1.7) };
 const PC = {
-none: ['#5b6dff', '#27c9a0'], christmas: ['#d63b3b', '#2e9b6a'], newyear: ['#f6c945', '#7a5cff'], cny: ['#e5252a', '#ffc93c'],
+none: ['#5b6dff', '#27c9a0'], christmas: ['#8fb2e6', '#e9c47c'], newyear: ['#f6c945', '#7a5cff'], cny: ['#e5252a', '#ffc93c'],
 songkran: ['#2bc4f0', '#00d4a8'], loy: ['#ff9a3c', '#e0508a'], halloween: ['#ff7a1a', '#7b3fe0']
 };
 const pc = PC[id] || PC.none;
@@ -2346,9 +2352,22 @@ const bat = '-webkit-mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 const items = [];
 const put = (s) => items.push({ style: s });
 if (id === 'christmas') {
-for (let i = 0; i < 30; i++) { const z = R(2, 5); put('left:' + R(0, 100).toFixed(1) + '%;top:-10px;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;border-radius:50%;background:#fff;opacity:' + R(0.5, 0.9).toFixed(2) + ';animation:fxDown ' + R(14, 28).toFixed(1) + 's linear ' + (-R(0, 28)).toFixed(1) + 's infinite'); }
-const sc = ['#ffd24a', '#ff6b61', '#5fe0a0'];
-for (let i = 0; i < 7; i++) { const z = R(14, 24); put('left:' + R(5, 95).toFixed(1) + '%;top:' + R(5, 60).toFixed(1) + '%;width:' + z.toFixed(0) + 'px;height:' + z.toFixed(0) + 'px;background:' + sc[i % 3] + ';' + star + ';filter:drop-shadow(0 0 6px ' + sc[i % 3] + ');animation:twinkle ' + R(2, 4).toFixed(1) + 's ease-in-out ' + (-R(0, 4)).toFixed(1) + 's infinite'); }
+/* soft aurora + snowy horizon glow */
+put('left:-20%;right:-20%;top:4%;height:34vh;background:linear-gradient(100deg,transparent 8%,rgba(120,200,255,0.16) 30%,rgba(160,140,255,0.12) 50%,rgba(120,230,220,0.12) 68%,transparent 90%);filter:blur(28px);border-radius:50%;animation:fxAurora 22s ease-in-out infinite alternate');
+put('left:0;right:0;bottom:0;height:26vh;background:radial-gradient(120% 100% at 50% 100%,rgba(220,235,255,0.20),rgba(160,190,255,0.06) 45%,transparent 70%)');
+/* warm bokeh orbs */
+const bk = ['rgba(244,199,107,0.30)', 'rgba(191,227,255,0.26)', 'rgba(255,236,200,0.22)'];
+for (let i = 0; i < 7; i++) { const z = R(60, 150); put('left:' + R(-5, 95).toFixed(1) + '%;top:' + R(10, 85).toFixed(1) + '%;width:' + z.toFixed(0) + 'px;height:' + z.toFixed(0) + 'px;border-radius:50%;background:radial-gradient(circle,' + bk[i % 3] + ',transparent 68%);animation:fxBokeh ' + R(14, 26).toFixed(1) + 's ease-in-out ' + (-R(0, 20)).toFixed(1) + 's infinite alternate'); }
+/* fairy-light garland: two swags across the top */
+const lc = ['#FFE7A8', '#F4C76B', '#BFE3FF', '#FFFFFF'];
+put('left:0;right:0;top:var(--hdrH);height:70px;opacity:0.5;background:radial-gradient(120% 90px at 25% -40px,transparent 60px,rgba(255,255,255,0.35) 61px,transparent 63px),radial-gradient(120% 90px at 75% -40px,transparent 60px,rgba(255,255,255,0.35) 61px,transparent 63px)');
+for (let i = 0; i <= 28; i++) { const u = i / 28; const sw = (u * 2) % 1; const y = 10 + 46 * 4 * sw * (1 - sw); const c = lc[i % 4]; put('left:' + (u * 100).toFixed(2) + '%;top:calc(var(--hdrH) + ' + y.toFixed(1) + 'px);width:7px;height:9px;margin-left:-3.5px;border-radius:50% 50% 45% 45%;background:' + c + ';box-shadow:0 0 10px 3px ' + c + ';animation:fxBulb 2.4s ease-in-out ' + (-(i % 6) * 0.4).toFixed(1) + 's infinite'); }
+/* snow in three depths, drifting sideways */
+for (let i = 0; i < 42; i++) { const d = i % 3; const z = d === 0 ? R(1.5, 2.6) : d === 1 ? R(3, 4.5) : R(6, 9); put('left:' + R(0, 100).toFixed(1) + '%;top:-12px;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;border-radius:50%;background:#fff;opacity:' + (d === 0 ? R(0.35, 0.6) : d === 1 ? R(0.6, 0.85) : R(0.45, 0.7)).toFixed(2) + (d === 2 ? ';filter:blur(1.5px)' : '') + ';animation:fxSnow ' + (d === 0 ? R(26, 38) : d === 1 ? R(16, 24) : R(10, 15)).toFixed(1) + 's linear ' + (-R(0, 38)).toFixed(1) + 's infinite'); }
+/* new year is coming: small golden bursts low on the horizon */
+[[16, 68, '#FFE7A8'], [82, 60, '#BFE3FF'], [58, 74, '#F4C76B'], [34, 58, '#FFFFFF']].forEach((p, i) => put('left:' + p[0] + '%;top:' + p[1] + '%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:repeating-conic-gradient(' + p[2] + ' 0 1.6deg,transparent 1.6deg 12deg);-webkit-mask:radial-gradient(circle,transparent 12%,#000 26%,rgba(0,0,0,0.5) 40%,transparent 50%);mask:radial-gradient(circle,transparent 12%,#000 26%,rgba(0,0,0,0.5) 40%,transparent 50%);filter:drop-shadow(0 0 6px ' + p[2] + ');animation:fxPop 10s ease-out ' + (1.5 + i * 2.6).toFixed(1) + 's infinite'));
+/* a few silver stars */
+for (let i = 0; i < 6; i++) { const z = R(10, 18); put('left:' + R(5, 95).toFixed(1) + '%;top:' + R(12, 55).toFixed(1) + '%;width:' + z.toFixed(0) + 'px;height:' + z.toFixed(0) + 'px;background:#EAF4FF;' + star + ';filter:drop-shadow(0 0 6px #BFE3FF);animation:twinkle ' + R(2.5, 4.5).toFixed(1) + 's ease-in-out ' + (-R(0, 4)).toFixed(1) + 's infinite'); }
 } else if (id === 'newyear') {
 const fc = ['#f6c945', '#a596ff', '#ffffff', '#ff7ac8'];
 const pos = [[18, 22], [72, 16], [52, 48], [84, 58], [30, 66]];
@@ -6181,7 +6200,7 @@ const todayText = dateOf(0).toLocaleDateString(locale, { weekday: 'long', day: '
 /* ---------- FESTIVAL THEMES ---------- */
 const THEMES = {
 none: { th: 'ธรรมดา', en: 'Everyday', gTh: 'เรียนวันละนิด ก็เก่งขึ้นได้', gEn: 'A little each day adds up', bg: '#0E0E26', g1: 'rgba(91,75,255,0.45)', g2: 'rgba(56,224,160,0.22)', a1: '#38E0A0', a2: '#FFC83D', onA: '#07261B', dot: 'rgba(255,255,255,0.10)', pat: 'dots' },
-christmas: { th: 'คริสต์มาส', en: 'Christmas', gTh: 'สุขสันต์วันคริสต์มาส', gEn: 'Merry Christmas', bg: '#0B1B16', g1: 'rgba(214,59,59,0.42)', g2: 'rgba(46,155,106,0.35)', a1: '#FF6B61', a2: '#5FE0A0', onA: '#2A0605', dot: 'rgba(255,255,255,0.40)', pat: 'snow' },
+christmas: { th: 'คริสต์มาส', en: 'Christmas', gTh: 'สุขสันต์วันคริสต์มาส', gEn: 'Merry Christmas', bg: '#081129', g1: 'rgba(96,150,255,0.40)', g2: 'rgba(244,199,107,0.22)', a1: '#F4C76B', a2: '#BFE3FF', onA: '#2A1C00', dot: 'rgba(220,235,255,0.42)', pat: 'snow' },
 newyear: { th: 'ปีใหม่', en: 'New Year', gTh: 'สวัสดีปีใหม่', gEn: 'Happy New Year', bg: '#0A0A1C', g1: 'rgba(122,92,255,0.45)', g2: 'rgba(246,201,69,0.25)', a1: '#F6C945', a2: '#A596FF', onA: '#2A1E00', dot: 'rgba(246,201,69,0.45)', pat: 'snow' },
 cny: { th: 'ตรุษจีน', en: 'Lunar New Year', gTh: 'สุขสันต์วันตรุษจีน', gEn: 'Happy Lunar New Year', bg: '#240A0D', g1: 'rgba(229,37,42,0.50)', g2: 'rgba(255,201,60,0.22)', a1: '#FFC93C', a2: '#FF7A6B', onA: '#3A1A00', dot: 'rgba(255,201,60,0.30)', pat: 'dots' },
 songkran: { th: 'สงกรานต์', en: 'Songkran', gTh: 'สุขสันต์วันสงกรานต์', gEn: 'Happy Songkran', bg: '#05203A', g1: 'rgba(28,181,224,0.45)', g2: 'rgba(0,212,168,0.28)', a1: '#2BC4F0', a2: '#7CF2D6', onA: '#04283A', dot: 'rgba(124,242,214,0.30)', pat: 'rings' },
@@ -6790,7 +6809,7 @@ const initial = (username || '?').trim().charAt(0).toUpperCase() || '?';
 return {
 rootStyle: rootStyle, tabName: tab, screenKey: (() => { const S = this.state, l = S.learn || {}, v = S.sv || {}; return [tab, S.cmode, S.reading ? 1 : 0, S.subject, l.view, l.city, l.step, l.qi, v.round, v.over ? 1 : 0, S.ahNight].join('|'); })(),
 t: t,
-theme: { greet: en ? th.gEn : th.gTh },
+theme: { greet: (() => { const g = en ? th.gEn : th.gTh; if (activeId !== 'christmas') return g; const d0 = new Date(); const ny = new Date(d0.getFullYear() + 1, 0, 1); const left = Math.ceil((ny - new Date(d0.getFullYear(), d0.getMonth(), d0.getDate())) / 86400000); const y = d0.getFullYear() + 1; return g + (en ? ' · ' + left + ' days to ' + y : ' · อีก ' + left + ' วันถึงปีใหม่ ' + (y + 543)); })() },
 todayText: todayText,
 xp: xp,
 coins: this.state.learn.coins,
