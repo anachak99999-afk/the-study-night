@@ -341,6 +341,37 @@ circle{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes fxAurora{from{transform:translateX(-6%) skewY(-3deg);opacity:.7}to{transform:translateX(6%) skewY(2deg);opacity:1}}
 @keyframes fxBokeh{from{transform:translate(0,0) scale(1);opacity:.55}to{transform:translate(26px,-34px) scale(1.15);opacity:1}}
 @keyframes fxPop{0%{transform:scale(.1);opacity:0}3%{opacity:1}22%{transform:scale(1.2);opacity:0}100%{transform:scale(1.2);opacity:0}}
+.acw{max-width:720px;margin:0 auto;box-sizing:border-box;padding:28px 20px 0;display:flex;flex-direction:column;gap:18px}
+.ac-h1{margin:0;font-family:'Anuphan',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.02em}
+.acp{display:flex;align-items:center;gap:16px;box-sizing:border-box;padding:18px;border-radius:26px;background:var(--glass);border:1px solid var(--line)}
+.acav{position:relative;flex:none;width:76px;height:76px;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.acav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.acav-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--onA);font-family:'Anuphan',sans-serif;font-weight:800;font-size:32px}
+.acav-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#fff;color:#10142f;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.acav-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.acav:focus-within{outline:2px solid var(--a1);outline-offset:3px}
+.acp-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;padding:0;font-family:'Anuphan',sans-serif}
+.acp-tx b{font-size:21px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acp-tx small{color:var(--dim);font-size:13.5px}
+.acp-edit{margin-top:4px;color:var(--a1);font-weight:600;font-size:14px}
+.acp-coin{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,199,107,.45);background:rgba(244,199,107,.12);color:var(--text);font-family:'Anuphan',sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.acg{display:flex;flex-direction:column;gap:8px}
+.acg-t{padding:0 8px;color:var(--dim);font-family:'Anuphan',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em}
+.acg-box{border-radius:22px;background:var(--glass);border:1px solid var(--line);overflow:hidden}
+.acr{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:64px;padding:10px 16px;background:transparent;border:0;color:var(--text);text-align:left;cursor:pointer;font-family:'Anuphan',sans-serif}
+.acr+.acr{border-top:1px solid rgba(255,255,255,.07)}
+.acr:hover{background:rgba(255,255,255,.04)}
+.acr:active{background:rgba(255,255,255,.07)}
+.acr-ic{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.acr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.acr-tx b{font-weight:600;font-size:16px}
+.acr-tx small{color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acr-ch{flex:none;color:var(--dim);font-size:22px;line-height:1}
+.acd-h{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.acd-back{min-height:40px;padding:0 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--text);font-family:'Anuphan',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer}
+.acd-t{display:flex;align-items:center;gap:12px}.acd-t h1{margin:0;font-family:'Anuphan',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.01em}
+.ac-mini{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);font-family:'Anuphan',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer}
+@media (max-width:600px){.acw{padding:20px 14px 0}.ac-h1{font-size:28px}.acp{padding:14px;gap:12px}.acav{width:64px;height:64px}.acp-tx b{font-size:19px}}
 :root{--hdrH:54px}@media (max-width:600px){:root{--hdrH:94px}}
 @keyframes fxBulb{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes fxUp{from{transform:translateY(0)}to{transform:translateY(-125vh)}}
@@ -1745,14 +1776,23 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 
 <!-- ===================== ACCOUNT AND SETTINGS ===================== -->
 <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
-<div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:40px 24px 0;display:flex;flex-direction:column;gap:8px">
-<h1 style="margin:0;font-family:'Anuphan',sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.02em">{{t.accountTitle}}</h1>
+<div class="acw">
+<sc-if value="{{ ac.isList }}" hint-placeholder-val="{{ true }}">
+<h1 class="ac-h1">{{t.accountTitle}}</h1>
+<div class="acp">
+<label class="acav{{ac.avCls}}" aria-label="{{ac.photoAria}}"><sc-if value="{{ ac.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ac.photo}}" alt=""></sc-if><sc-if value="{{ ac.noPhoto }}" hint-placeholder-val="{{ true }}"><span class="acav-i">{{initial}}</span></sc-if><i class="acav-cam" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></i><input type="file" accept="image/*" class="acav-in" sc-camel-on-change="{{ ac.pickPhoto }}"></label>
+<button type="button" class="acp-tx" sc-camel-on-click="{{ ac.goMe }}"><b>{{username}}</b><small>{{ac.meSub}}</small><span class="acp-edit">{{ac.editLabel}} ›</span></button>
+<button type="button" class="acp-coin" sc-camel-on-click="{{ openTopup }}"><span>🪙</span>{{ac.coins}}</button>
 </div>
-
-<div style="max-width:760px;margin:0 auto;box-sizing:border-box;padding:24px 24px 56px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:24px;align-items:stretch">
-<div role="tablist" aria-label="Account sections" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:2px 2px 6px">
-<sc-for list="{{ac.tabs}}" as="k" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ k.on }}" sc-camel-on-click="{{ k.go }}" style="{{k.style}}">{{k.label}}</button></sc-for>
-</div>
+<sc-for list="{{ac.groups}}" as="gp" hint-placeholder-count="3">
+<div class="acg"><div class="acg-t">{{gp.title}}</div><div class="acg-box">
+<sc-for list="{{gp.rows}}" as="r" hint-placeholder-count="3"><button type="button" class="acr" sc-camel-on-click="{{ r.go }}"><span class="acr-ic" style="{{r.icSt}}"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><span class="acr-tx"><b>{{r.title}}</b><small>{{r.sub}}</small></span><span class="acr-ch" aria-hidden="true">›</span></button></sc-for>
+</div></div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ ac.isDetail }}" hint-placeholder-val="{{ false }}">
+<div class="acd-h"><button type="button" class="acd-back" sc-camel-on-click="{{ ac.back }}">‹ {{t.accountTitle}}</button><div class="acd-t"><span class="acr-ic" style="{{ac.curIcSt}}"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ac.curD}}"></path></svg></span><h1>{{ac.curTitle}}</h1></div></div>
+</sc-if>
 
 <div style="flex:none;width:100%;min-width:0;display:flex;flex-direction:column;gap:24px">
 
@@ -1858,18 +1898,20 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 
 <sc-if value="{{ ac.me }}" hint-placeholder-val="{{ false }}">
 <div style="box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:18px">
-<div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:20px">{{t.profile}}</div>
 <div style="display:flex;align-items:center;gap:18px">
-<div style="flex:none;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--onA);display:flex;align-items:center;justify-content:center;font-family:'Anuphan',sans-serif;font-weight:700;font-size:30px">{{initial}}</div>
-<div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+<label class="acav{{ac.avCls}}" aria-label="{{ac.photoAria}}"><sc-if value="{{ ac.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ac.photo}}" alt=""></sc-if><sc-if value="{{ ac.noPhoto }}" hint-placeholder-val="{{ true }}"><span class="acav-i">{{initial}}</span></sc-if><i class="acav-cam" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></i><input type="file" accept="image/*" class="acav-in" sc-camel-on-change="{{ ac.pickPhoto }}"></label>
+<div style="min-width:0;display:flex;flex-direction:column;gap:6px">
 <div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:20px;overflow-wrap:anywhere">{{username}}</div>
 <sc-if value="{{ showStats }}" hint-placeholder-val="{{ false }}"><div style="color:var(--dim);font-size:14px">XP {{xp}} · {{streak}} {{t.streakLabel}}</div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><label class="ac-mini">{{ac.photoBtn}}<input type="file" accept="image/*" class="acav-in" sc-camel-on-change="{{ ac.pickPhoto }}"></label><sc-if value="{{ ac.hasPhoto }}" hint-placeholder-val="{{ false }}"><button type="button" class="ac-mini" sc-camel-on-click="{{ ac.dropPhoto }}">{{ac.dropLabel}}</button></sc-if></div>
 </div>
 </div>
 <label for="username" style="font-family:'Anuphan',sans-serif;font-weight:500;font-size:14px;color:var(--dim)">{{t.usernameLabel}}</label>
 <input id="username" type="text" sc-camel-max-length="20" value="{{ username }}" sc-camel-on-change="{{ onUsername }}" style="box-sizing:border-box;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,0.06);color:var(--text);padding:0 16px;font-size:17px">
 <div class="au-me" style="padding-top:6px;border-top:1px solid var(--line)"><span>{{acct.line}}</span><button type="button" class="wl-cancel" sc-camel-on-click="{{ openTopup }}">{{acct.btn}}</button></div>
 </div>
+</sc-if>
+<sc-if value="{{ ac.flame }}" hint-placeholder-val="{{ false }}">
 
 <div style="box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:20px">Your flame and shields</div>
@@ -1877,6 +1919,8 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="color:var(--muted);font-size:14.5px;line-height:1.6">Study anything each day to keep your flame lit. Forgot a day? A shield is used automatically and your flame stays alive. Earn a shield for every chapter you clear and for every 3 days of flame. You can hold up to 3. If the flame ever rests, you simply light it again, with no penalty.</div>
 </div>
 
+</sc-if>
+<sc-if value="{{ ac.calm }}" hint-placeholder-val="{{ false }}">
 <div style="box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:20px">A kind, calm space</div>
 <div style="color:var(--muted);font-size:14.5px;line-height:1.6">No public rankings, no comparing with others, no countdowns to beat. Take your time, mistakes are part of learning, and everything you write stays on your own device.</div>
@@ -1886,6 +1930,8 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 </div>
 </div>
 
+</sc-if>
+<sc-if value="{{ ac.sec }}" hint-placeholder-val="{{ false }}">
 <div style="box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px">
 <div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:20px">{{t.security}}</div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.05);border-radius:16px;padding:14px 16px">
@@ -2115,7 +2161,7 @@ words: [],
 act: {},
 ahCleared: {},
 ahNight: 0,
-wIdx: 0, acTab: 'souv',
+wIdx: 0, acTab: '', avatar: (() => { try { return localStorage.getItem('stn_avatar_v1') || ''; } catch (x) { return ''; } })(),
 wFlip: false,
 focus: { left: 1500, total: 1500, run: false, done: 0 },
 nd: { title: '', text: '' },
@@ -6229,7 +6275,7 @@ const rootStyle = [
 '--a2:' + th.a2,
 '--onA:' + th.onA,
 '--ring:' + th.a1 + '33',
-'--glass:' + (tab === 'content' ? 'rgba(22,26,66,0.94)' : 'rgba(255,255,255,0.07)'),
+'--glass:' + (tab === 'content' || tab === 'account' ? 'rgba(22,26,66,0.94)' : 'rgba(255,255,255,0.07)'),
 '--line:rgba(255,255,255,0.14)',
 '--text:#F5F5FF',
 '--muted:rgba(245,245,255,0.78)',
@@ -6865,7 +6911,7 @@ soundIcon: this.state.sound ? 'M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 
 isMission: tab === 'mission' && !guideShow,
 isSupport: tab === 'support' && !guideShow,
 isAccount: tab === 'account',
-ac: (() => { const ACX = {}; const cur = this.state.acTab || 'souv'; const T = [['vent', en ? 'Vent' : 'ระบาย'], ['souv', en ? 'Souvenirs' : 'ของที่ระลึก'], ['mist', en ? 'Mistakes' : 'ข้อที่ผิด'], ['words', en ? 'Words' : 'คำศัพท์'], ['notes', en ? 'Notes' : 'โน้ต'], ['me', en ? 'Profile' : 'โปรไฟล์'], ['theme', en ? 'Theme' : 'ธีม']]; Object.assign(ACX, { tabs: T.map((x) => ({ label: x[1], on: cur === x[0], go: () => { this.sfx('tap'); this.setState({ acTab: x[0] }); }, style: "cursor:pointer;flex:none;min-height:42px;padding:0 16px;border-radius:999px;font-family:'Anuphan',sans-serif;font-weight:700;font-size:14.5px;white-space:nowrap;" + (cur === x[0] ? 'background:var(--a1);color:var(--onA);border:1px solid transparent' : 'background:var(--glass);color:var(--text);border:1px solid var(--line)') })), vent: cur === 'vent', souv: cur === 'souv', mist: cur === 'mist', words: cur === 'words', notes: cur === 'notes', me: cur === 'me', theme: cur === 'theme' });
+ac: (() => { const ACX = {}; const cur = this.state.acTab || ''; const T = [['vent', en ? 'Vent' : 'ระบาย'], ['souv', en ? 'Souvenirs' : 'ของที่ระลึก'], ['mist', en ? 'Mistakes' : 'ข้อที่ผิด'], ['words', en ? 'Words' : 'คำศัพท์'], ['notes', en ? 'Notes' : 'โน้ต'], ['me', en ? 'Profile' : 'โปรไฟล์'], ['theme', en ? 'Theme' : 'ธีม']]; Object.assign(ACX, { tabs: T.map((x) => ({ label: x[1], on: cur === x[0], go: () => { this.sfx('tap'); this.setState({ acTab: x[0] }); }, style: "cursor:pointer;flex:none;min-height:42px;padding:0 16px;border-radius:999px;font-family:'Anuphan',sans-serif;font-weight:700;font-size:14.5px;white-space:nowrap;" + (cur === x[0] ? 'background:var(--a1);color:var(--onA);border:1px solid transparent' : 'background:var(--glass);color:var(--text);border:1px solid var(--line)') })), vent: cur === 'vent', souv: cur === 'souv', mist: cur === 'mist', words: cur === 'words', notes: cur === 'notes', me: cur === 'me', theme: cur === 'theme', flame: cur === 'flame', calm: cur === 'calm', sec: cur === 'sec' }); Object.assign(ACX, this.acListVals(en, cur, THEMES[activeId]));
 const stv = this.state, vm0 = stv.vmood || '', vph = stv.vphase || 'write';
 const MO = [['stress','😮‍💨 Stressed'],['angry','😤 Angry'],['sad','😢 Sad'],['anx','😰 Anxious'],['tired','😴 Tired'],['numb','🫥 Numb']];
 const RP = {
@@ -7010,6 +7056,82 @@ toggleAlerts: () => this.setState({ alerts: !this.state.alerts })
 rdTabGo(k) {
 this.setState({ rdTab: k });
 try { const el = document.querySelector('[data-rd]'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) {}
+}
+acListVals(en, cur, thm) {
+const L = (a, b) => (en ? b : a);
+const S = this.state, go = (id) => () => { this.sfx('tap'); this.setState({ acTab: id }); try { window.scrollTo({ top: 0 }); } catch (x) {} };
+const n = (a) => (Array.isArray(a) ? a.length : 0);
+const fl = S.flame || {}, cu = (S.cloud || {}).user;
+const coins = (S.learn && S.learn.coins) || 0;
+const I = {
+me: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', '#7aa8ff'],
+wallet: ['M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4 2 4M16 13.5h2', '#f4c76b'],
+flame: ['M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z', '#ff8a5c'],
+notes: ['M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', '#5fd3a0'],
+mist: ['M12 3l9 16H3zM12 10v4M12 17.5v.5', '#ff7a8a'],
+words: ['M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6', '#9b8cff'],
+souv: ['M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z', '#ffd24a'],
+vent: ['M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z', '#6fd0ff'],
+calm: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', '#b9c4ff'],
+theme: ['M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8zM7.5 11.5h.01M10 7.5h.01M15 7.5h.01', '#ff9ad5'],
+lang: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z', '#5fe0d0'],
+sec: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', '#8fe08a']
+};
+const R = (id, title, sub, act) => ({ id: id, title: title, sub: sub, d: I[id][0], icSt: 'color:' + I[id][1] + ';background:' + I[id][1] + '22', go: act || go(id) });
+const T = {
+me: L('โปรไฟล์และชื่อผู้ใช้', 'Profile and username'), flame: L('ไฟต่อเนื่องและโล่', 'Flame and shields'), notes: L('โน้ตย่อ', 'Short notes'), mist: L('สมุดข้อที่ทำผิด', 'Mistake notebook'),
+words: L('คลังคำศัพท์', 'Word bank'), souv: L('ของที่ระลึก', 'Souvenirs'), vent: L('ห้องระบายอารมณ์', 'Vent room'), calm: L('โหมดสงบ', 'Calm mode'), theme: L('ธีมและเทศกาล', 'Theme and festivals'), sec: L('ความปลอดภัยและการแจ้งเตือน', 'Security and alerts')
+};
+const groups = [
+{ title: L('บัญชี', 'Account'), rows: [
+R('me', T.me, cu && cu.email ? L('เข้าสู่ระบบแล้ว', 'Signed in') : L('ชื่อ รูป และการเข้าสู่ระบบ', 'Name, photo and sign-in')),
+R('wallet', L('กระเป๋าเหรียญ', 'Coin wallet'), L('คงเหลือ ', 'Balance ') + coins + L(' เหรียญ · เติมเงิน ประวัติ', ' coins · top up, history'), () => { this.sfx('tap'); this.setState({ topup: { open: true, last: '' } }); }),
+R('flame', T.flame, (fl.count || 0) + L(' วันติด · โล่ ', '-day flame · shields ') + (fl.shields || 0) + '/3')
+] },
+{ title: L('การเรียนของฉัน', 'My learning'), rows: [
+R('notes', T.notes, n(S.notes) + L(' โน้ต · ทวนตามรอบ 1-3-7-14-30 วัน', ' notes · review at 1-3-7-14-30 days')),
+R('mist', T.mist, n(S.mistakes) ? n(S.mistakes) + L(' ข้อรอทบทวน', ' to review') : L('ยังไม่มีข้อผิด', 'Nothing yet')),
+R('words', T.words, n(S.words) + L(' คำ · พลิกการ์ดทบทวน', ' words · flip cards')),
+R('souv', T.souv, L('สะสมจากการเรียนและภารกิจ', 'Collected from lessons and missions'))
+] },
+{ title: L('ใจสบาย', 'Wellbeing'), rows: [
+R('vent', T.vent, L('เขียนระบาย ไม่บันทึก ไม่ส่งต่อ', 'Write it out; nothing is saved')),
+R('calm', T.calm, S.calm ? L('เปิดอยู่ · ซ่อน XP และตัวจับเวลา', 'On · XP and timers hidden') : L('ปิดอยู่', 'Off'))
+] },
+{ title: L('การตั้งค่า', 'Settings'), rows: [
+R('theme', T.theme, S.theme === 'auto' ? L('อัตโนมัติ · ตอนนี้ ', 'Auto · now ') + (en ? thm.en : thm.th) : (en ? thm.en : thm.th)),
+R('lang', L('ภาษา', 'Language'), en ? 'English · แตะเพื่อเปลี่ยนเป็นไทย' : 'ไทย · Tap for English', () => { this.sfx('tap'); this.setState(en ? { lang: 'th', langSet: true, guideLang: 'th' } : { lang: 'en', langSet: true, guideLang: 'en' }); }),
+R('sec', T.sec, L('การยืนยันสองขั้น การแจ้งเตือน ออกจากระบบ', 'Two-step sign-in, alerts, sign out'))
+] }
+];
+const ph = S.avatar || '';
+return {
+isList: !cur, isDetail: !!cur, groups: groups, back: go(''),
+curTitle: T[cur] || '', curD: I[cur] ? I[cur][0] : '', curIcSt: I[cur] ? 'color:' + I[cur][1] + ';background:' + I[cur][1] + '22' : '',
+goMe: go('me'), editLabel: L('แก้ไขโปรไฟล์', 'Edit profile'), coins: String(coins),
+meSub: cu && cu.email ? L('บัญชีออนไลน์', 'Online account') : L('บัญชีบนเครื่องนี้', 'Saved on this device'),
+photo: ph, hasPhoto: !!ph, noPhoto: !ph, avCls: ph ? ' has' : '', photoAria: L('เปลี่ยนรูปโปรไฟล์', 'Change profile photo'),
+photoBtn: ph ? L('เปลี่ยนรูป', 'Change photo') : L('ใส่รูปโปรไฟล์', 'Add a photo'), dropLabel: L('ลบรูป', 'Remove photo'),
+pickPhoto: (e) => this.avatarPick(e), dropPhoto: () => { try { localStorage.removeItem('stn_avatar_v1'); } catch (x) {} this.setState({ avatar: '' }); }
+};
+}
+avatarPick(e) {
+const f = e && e.target && e.target.files && e.target.files[0];
+if (!f || !/^image\//.test(f.type)) return;
+const url = URL.createObjectURL(f), img = new Image();
+img.onload = () => {
+try {
+const z = 256, c = document.createElement('canvas'); c.width = z; c.height = z;
+const m = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - m) / 2, sy = (img.naturalHeight - m) / 2;
+c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, z, z);
+const d = c.toDataURL('image/jpeg', 0.85);
+try { localStorage.setItem('stn_avatar_v1', d); } catch (x) {}
+this.sfx('ok'); this.setState({ avatar: d });
+} catch (x) {}
+URL.revokeObjectURL(url);
+};
+img.src = url;
+try { e.target.value = ''; } catch (x) {}
 }
 submitSv() {
 const sv = this.state.sv;
