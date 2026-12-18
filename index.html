@@ -455,14 +455,14 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 @media (prefers-reduced-motion:reduce){.dp-claim{animation:none}}
 
 /* zoom into a country */
-.gwrap .gball{transition:transform 1s cubic-bezier(.55,0,.8,.25),filter 1s ease-in}
+.gwrap .gball{transition:transform 1.6s cubic-bezier(.45,0,.75,.3),filter 1.6s ease-in}
 .gzooming .gball{animation:none!important;transform:scale(3.4)!important;filter:saturate(1.3) brightness(1.15)}
 .gv-orbit.gzooming .gball{transform-origin:50% 24%;transform:scale(2.6)!important}
 .gzooming .gviews,.gzooming .gshadow{opacity:0;transition:opacity .4s}
 .zoomveil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:58;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(140,210,255,.35),rgba(10,20,50,.92) 38%,#04060f 75%)}
-.zoomveil.zv1{animation:zvIn 1s ease-in forwards}
-.zoomveil.zv2{opacity:1;animation:zvOut .75s ease-out forwards}
-@keyframes zvIn{0%,45%{opacity:0}100%{opacity:1}}
+.zoomveil.zv1{animation:zvIn 1.6s ease-in forwards}
+.zoomveil.zv2{opacity:1;animation:zvOut 1.05s ease-out forwards}
+@keyframes zvIn{0%,55%{opacity:0}100%{opacity:1}}
 @keyframes zvOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.25)}}
 </style>
 </helmet>
@@ -4782,7 +4782,7 @@ const l0 = this.state.lon || 0, a0 = this.state.lat === undefined ? 14 : this.st
 const dl = ((((lon - l0) % 360) + 540) % 360) - 180;
 if (this._fly) cancelAnimationFrame(this._fly);
 if (this.gCalm()) { this.setState({ lon: l0 + dl, lat: lat }); return; }
-const dur = ms || Math.min(1100, 450 + Math.abs(dl) * 4 + Math.abs(lat - a0) * 4), t0 = performance.now();
+const dur = ms || Math.min(1500, 650 + Math.abs(dl) * 5 + Math.abs(lat - a0) * 5), t0 = performance.now();
 const step = (t) => {
 const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 this.setState({ lon: l0 + dl * e, lat: a0 + (lat - a0) * e });
@@ -4798,8 +4798,8 @@ this.setState({ gZoom: 1, gpop: false });
 setTimeout(() => {
 try { fn(); } catch (x) {}
 this.setState({ gZoom: 2 });
-setTimeout(() => { this._zooming = false; this.setState({ gZoom: 0 }); }, 750);
-}, 1000);
+setTimeout(() => { this._zooming = false; this.setState({ gZoom: 0 }); }, 1050);
+}, 1600);
 }
 learnVals(en) {
 const L = (a, b) => (en ? b : a);
