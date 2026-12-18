@@ -464,6 +464,36 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .zoomveil.zv2{opacity:1;animation:zvOut .9s ease-out .15s forwards}
 @keyframes zvIn{0%,55%{opacity:0}100%{opacity:1}}
 @keyframes zvOut{from{opacity:1}to{opacity:0}}
+
+/* wallet */
+.wl-bal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(61,220,151,.16),rgba(95,180,255,.12));border:1px solid rgba(61,220,151,.5)}
+.wl-k{font-size:13px;color:var(--muted)}
+.wl-v{font-family:'Anuphan',sans-serif;font-weight:800;font-size:34px;line-height:1.1}
+.wl-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:'Anuphan',sans-serif;font-weight:700;font-size:14px}
+.wl-demo{border-radius:14px;padding:10px 14px;font-size:12.5px;line-height:1.5;border:1px solid #FFC83D;background:rgba(255,200,61,.12)}
+.wl-msg{border-radius:14px;padding:10px 14px;font-weight:700;border:1px solid #3DDC97;background:rgba(61,220,151,.14)}
+.wl-h2{font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px;margin-top:4px}
+.wl-parent{cursor:pointer;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:var(--text);font-size:14px;line-height:1.45;padding:4px 0}
+.wl-box{font-size:20px;line-height:1}
+.wl-pay{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.wl-qr{flex:none;width:132px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wl-qr-in{width:120px;height:120px;border-radius:14px;background:repeating-linear-gradient(45deg,#fff 0 6px,#e8ecff 6px 12px);color:#10142f;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;border:4px solid #fff}
+.wl-qr-n{font-size:11px;color:var(--dim);text-align:center;line-height:1.35}
+.wl-paytx{flex:1 1 200px;display:flex;flex-direction:column;gap:4px}
+.wl-paid{cursor:pointer;flex:1 1 220px;min-height:48px;border-radius:999px;border:0;background:#3DDC97;color:#04261A;font-family:'Anuphan',sans-serif;font-weight:800;font-size:15px}
+.wl-cancel{cursor:pointer;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-family:'Anuphan',sans-serif;font-weight:700}
+.wl-item{cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;padding:10px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--line);color:var(--text)}
+.wl-item:hover{border-color:var(--a1)}
+.wl-short{opacity:.7}
+.wl-ic{flex:none;font-size:24px}
+.wl-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.wl-n{font-family:'Anuphan',sans-serif;font-weight:800;font-size:16px}
+.wl-s{font-size:12.5px;color:var(--dim)}
+.wl-p{flex:none;font-family:'Anuphan',sans-serif;font-weight:800;font-size:17px;color:#FFC83D}
+.wl-h{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.wl-h span:first-child{flex:1;min-width:0}
+.wl-hd{color:var(--dim);font-size:12px}
+.wl-in b{color:#3DDC97}.wl-out b{color:#FF8A7A}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -1764,17 +1794,23 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <sc-if value="{{ topup.open }}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,2,14,0.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
 <div role="dialog" aria-label="{{topup.title}}" class="pop" style="width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:24px">{{topup.title}}</div><button type="button" sc-camel-on-click="{{ topup.close }}" aria-label="{{topup.closeLabel}}" style="cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--text);font-size:20px">✕</button></div>
-<div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:20px;color:var(--a2)">🪙 {{topup.balance}}</div>
-<div class="procard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:21px">⭐ {{dy.proTitle}}</span><span style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:14px;color:#FFC83D">{{dy.proPrice}}</span></div><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{dy.proPerks}}" as="pk" hint-placeholder-count="4"><div style="font-size:14.5px">{{pk.t}}</div></sc-for></div><button type="button" sc-camel-on-click="{{ dy.proToggle }}" style="{{dy.proBtnStyle}}">{{dy.proBtn}}</button><div style="font-size:12.5px;color:var(--dim)">{{dy.proDemo}}</div></div>
-<div style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px;margin-top:4px">🪙 {{topup.title}}</div>
-
-<div style="border-radius:16px;padding:12px 16px;font-size:13.5px;line-height:1.5;border:1px solid #FFC83D;background:rgba(255,200,61,0.14)">{{topup.demo}}</div>
-<sc-for list="{{topup.packs}}" as="k" hint-placeholder-count="3">
-<button type="button" class="card3d" sc-camel-on-click="{{ k.buy }}" style="{{k.style}}"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:26px">{{k.icon}}</span><span style="display:flex;flex-direction:column;align-items:flex-start"><span style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:20px">{{k.coins}}</span><span style="color:var(--dim);font-size:12.5px">{{k.tag}}</span></span></span><span style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px;color:var(--a1)">{{k.cta}}</span></button>
-</sc-for>
-<sc-if value="{{ topup.hasLast }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;padding:12px 16px;font-weight:700;border:1px solid #3DDC97;background:rgba(61,220,151,0.14)">{{topup.last}}</div></sc-if>
-<div style="color:var(--dim);font-size:12.5px;line-height:1.5">{{topup.note}}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:24px">{{wl.title}}</div><button type="button" sc-camel-on-click="{{ topup.close }}" aria-label="{{topup.closeLabel}}" style="cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--text);font-size:20px">✕</button></div>
+<div class="wl-bal"><div><div class="wl-k">{{wl.balLabel}}</div><div class="wl-v">{{wl.bal}}</div></div><div class="wl-side"><span>{{wl.coins}}</span><span>{{wl.proLine}}</span></div></div>
+<div class="wl-demo">{{wl.demo}}</div>
+<sc-if value="{{ wl.hasMsg }}" hint-placeholder-val="{{ false }}"><div class="wl-msg">{{wl.msg}}</div></sc-if>
+<div class="wl-h2">{{wl.topTitle}}</div>
+<sc-if value="{{ wl.isStart }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{wl.amts}}" as="wa" hint-placeholder-count="4"><button type="button" sc-camel-on-click="{{ wa.pick }}" style="{{wa.style}}">{{wa.label}}</button></sc-for></div>
+<button type="button" class="wl-parent" sc-camel-on-click="{{ wl.parentToggle }}"><span class="wl-box">{{wl.parentBox}}</span><span>{{wl.parentText}}</span></button>
+<button type="button" sc-camel-on-click="{{ wl.start }}" style="{{wl.startStyle}}">{{wl.startLabel}}</button>
+</sc-if>
+<sc-if value="{{ wl.isPay }}" hint-placeholder-val="{{ false }}">
+<div class="wl-pay"><div class="wl-qr"><div class="wl-qr-in">QR<br>PromptPay</div><div class="wl-qr-n">{{wl.qrNote}}</div></div><div class="wl-paytx"><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:18px">{{wl.payTitle}}</div><div style="font-family:'Anuphan',sans-serif;font-weight:800;font-size:28px;color:#FFC83D">{{wl.payAmt}}</div><div style="font-size:13.5px;color:var(--muted);line-height:1.5">{{wl.paySteps}}</div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wl-paid" sc-camel-on-click="{{ wl.paid }}">{{wl.paidLabel}}</button><button type="button" class="wl-cancel" sc-camel-on-click="{{ wl.cancel }}">{{wl.cancelLabel}}</button></div>
+</sc-if>
+<div class="wl-h2">{{wl.shopTitle}}</div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{wl.items}}" as="wi" hint-placeholder-count="5"><button type="button" class="{{wi.cls}}" sc-camel-on-click="{{ wi.buy }}"><span class="wl-ic">{{wi.icon}}</span><span class="wl-tx"><span class="wl-n">{{wi.name}}</span><span class="wl-s">{{wi.sub}}</span></span><span class="wl-p">{{wi.price}}</span></button></sc-for></div>
+<sc-if value="{{ wl.hasHist }}" hint-placeholder-val="{{ false }}"><div class="wl-h2">{{wl.histTitle}}</div><div style="display:flex;flex-direction:column;gap:4px"><sc-for list="{{wl.hist}}" as="wh" hint-placeholder-count="2"><div class="{{wh.cls}}"><span>{{wh.t}}</span><span class="wl-hd">{{wh.d}}</span><b>{{wh.amt}}</b></div></sc-for></div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -1856,6 +1892,7 @@ lat: 14,
 topup: { open: false, last: '' },
 spin: true,
 pro: { on: false },
+wallet: { bal: 0, hist: [], step: '', amt: 50, ref: '', parent: false, msg: '' },
 today: null,
 sel: null,
 qs: { a: {}, done: false },
@@ -1917,6 +1954,7 @@ this._pp.observe(el);
 }
 componentDidMount() {
 this.coreLoad();
+try { window.addEventListener('pagehide', () => this.coreSaveNow()); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this.coreSaveNow(); }); } catch (x) {}
 setTimeout(() => { this._coreReady = true; this.coreSave(); }, 50);
 setTimeout(() => this.gDrawSoon(), 300);
 try { window.addEventListener('resize', () => { if (document.querySelector('canvas[data-gtex]')) this.gDrawSoon(); }); } catch (x) {}
@@ -2925,7 +2963,7 @@ try {
 const o = JSON.parse(localStorage.getItem('stn_core_v1') || 'null');
 if (!o) return;
 const p = {};
-['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
+['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today', 'wallet'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
 if (o.langSet && o.lang) { p.lang = o.lang; p.langSet = true; p.guideLang = o.lang; }
 if (o.learn) p.learn = Object.assign({}, this.state.learn, o.learn);
 this.setState(p);
@@ -2934,12 +2972,18 @@ this.setState(p);
 coreSave() {
 if (!this._coreReady) return;
 clearTimeout(this._csT);
-this._csT = setTimeout(() => {
+const s0 = this.state;
+if (this._lastW !== s0.wallet || this._lastP !== s0.pro) { this._lastW = s0.wallet; this._lastP = s0.pro; this.coreSaveNow(); return; }
+this._csT = setTimeout(() => this.coreSaveNow(), 400);
+}
+coreSaveNow() {
+if (!this._coreReady) return;
+{
 try {
 const s = this.state, l = s.learn || {};
-localStorage.setItem('stn_core_v1', JSON.stringify({ lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, username: s.username, gMode: s.gMode, gView: s.gView, pro: s.pro, today: s.today, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } }));
+localStorage.setItem('stn_core_v1', JSON.stringify({ lang: s.lang, langSet: s.langSet, guideSeen: s.guideSeen, best: s.best, calm: s.calm, sound: s.sound, theme: s.theme, username: s.username, gMode: s.gMode, gView: s.gView, pro: s.pro, today: s.today, wallet: s.wallet, learn: { coins: l.coins, stamps: l.stamps, lessonDone: l.lessonDone, paid: l.paid, seen: l.seen } }));
 } catch (x) {}
-}, 400);
+}
 }
 todayGet() {
 const k = this.flameKey(), t = this.state.today;
@@ -2950,7 +2994,68 @@ const t = this.todayGet();
 if (t.t[key]) return;
 this.setState({ today: Object.assign({}, t, { t: Object.assign({}, t.t, { [key]: true }) }) });
 }
-isPro() { return !!(this.state.pro && this.state.pro.on); }
+isPro() { const p = this.state.pro; return !!(p && p.on && (!p.until || new Date(p.until).getTime() > Date.now())); }
+walletVals() {
+const st = this.state, en = st.lang !== 'th', L = (a, b) => (en ? b : a);
+const w = Object.assign({ bal: 0, hist: [], step: '', amt: 50, ref: '', parent: false, msg: '' }, st.wallet || {});
+const setW = (p) => this.setState({ wallet: Object.assign({}, w, p) });
+const baht = (n) => '฿' + Number(n).toLocaleString('en-US');
+const fmtD = (iso) => { try { return new Date(iso).toLocaleDateString(en ? 'en-GB' : 'th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (x) { return ''; } };
+const addHist = (h, amt, label) => [{ a: amt, t: label, at: new Date().toISOString() }].concat(h || []).slice(0, 20);
+const chip = (on) => 'cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:16px;' + (on ? 'background:var(--a1);color:var(--onA);border:1px solid var(--a1)' : 'background:var(--glass);color:var(--text);border:1px solid var(--line)');
+const amts = [20, 50, 100, 300].map((a) => ({ label: baht(a), style: chip(w.amt === a), pick: () => { this.sfx('tap'); setW({ amt: a, step: '', msg: '' }); } }));
+const pro = this.isPro(), p = st.pro || {};
+const SEASON_END = '2027-03-15T23:59:00+07:00';
+const items = [
+{ id: 'plus30', icon: '⭐', name: L('Plus 30 วัน', 'Plus · 30 days'), sub: L('ทุกจังหวัด/ประเทศฟรี · เหรียญรายวัน ×2', 'All provinces/countries free · double daily coins'), price: 59 },
+{ id: 'season', icon: '🎓', name: L('บัตรฤดูสอบ TCAS70', 'TCAS70 season pass'), sub: L('Plus ใช้ได้ถึง ' + fmtD(SEASON_END) + ' (วันสอบ A-Level)', 'Plus until ' + fmtD(SEASON_END) + ' (A-Level exam days)'), price: 199 },
+{ id: 'c50', icon: '🪙', name: L('50 เหรียญ', '50 coins'), sub: L('ใช้ซื้อตั๋วบินเข้าจังหวัด', 'For province flights'), price: 19, coins: 50 },
+{ id: 'c150', icon: '💰', name: L('150 เหรียญ', '150 coins'), sub: L('ยอดนิยม', 'Popular'), price: 49, coins: 150 },
+{ id: 'c400', icon: '💎', name: L('400 เหรียญ', '400 coins'), sub: L('คุ้มสุด', 'Best value'), price: 99, coins: 400 }
+].map((it) => ({ icon: it.icon, name: it.name, sub: it.sub, price: baht(it.price), cls: w.bal >= it.price ? 'wl-item' : 'wl-item wl-short',
+buy: () => {
+const w0 = Object.assign({}, w, this.state.wallet || {});
+if ((w0.bal || 0) < it.price) { this.sfx('bad'); this.setState({ wallet: Object.assign({}, w0, { msg: L('เงินในบัญชีไม่พอ เติมเงินก่อนนะ (ขาดอีก ' + baht(it.price - (w0.bal || 0)) + ')', 'Not enough in your account. Top up first (' + baht(it.price - (w0.bal || 0)) + ' short).') }) }); return; }
+const patch = { wallet: Object.assign({}, w0, { bal: w0.bal - it.price, hist: addHist(w0.hist, -it.price, it.name), msg: L('ซื้อ ', 'Bought ') + it.name + L(' แล้ว', '') + ' ✓' }) };
+if (it.coins) patch.learn = Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + it.coins });
+else {
+const p0 = this.state.pro || {}, now = Date.now(), base = Math.max(now, p0.on && p0.until ? new Date(p0.until).getTime() : now);
+const until = it.id === 'plus30' ? new Date(base + 30 * 86400000).toISOString() : new Date(Math.max(base, new Date(SEASON_END).getTime())).toISOString();
+patch.pro = { on: true, until: until };
+}
+this.sfx('win'); this.setState(patch);
+} }));
+return {
+title: L('กระเป๋าเงิน', 'Wallet'),
+balLabel: L('เงินในบัญชี', 'Account balance'), bal: baht(w.bal || 0), coins: '🪙 ' + (st.learn.coins || 0),
+proLine: pro ? (p.until ? L('⭐ Plus ใช้ได้ถึง ', '⭐ Plus active until ') + fmtD(p.until) : L('⭐ Plus เปิดอยู่', '⭐ Plus active')) : L('ยังไม่มี Plus', 'No Plus yet'),
+topTitle: L('1. เติมเงินเข้าบัญชี', '1. Top up your account'),
+amts: amts,
+parentOn: !!w.parent,
+parentBox: w.parent ? '☑' : '☐',
+parentText: L('ผู้ปกครองรับทราบและอนุญาตให้เติมเงิน (ผู้ใช้อายุต่ำกว่า 20 ปี)', 'A parent knows and allows this top-up (users under 20)'),
+parentToggle: () => setW({ parent: !w.parent }),
+isStart: w.step !== 'pay',
+isPay: w.step === 'pay',
+startLabel: L('เติมเงิน ', 'Top up ') + baht(w.amt),
+startStyle: 'cursor:pointer;min-height:50px;border-radius:999px;border:0;font-family:\'Anuphan\',sans-serif;font-weight:800;font-size:17px;' + (w.parent ? 'background:linear-gradient(90deg,#FFC83D,#FF8A5C);color:#2a1000;box-shadow:0 5px 0 rgba(0,0,0,0.3)' : 'background:rgba(255,255,255,0.1);color:var(--dim);cursor:not-allowed'),
+start: () => { if (!w.parent) { this.sfx('bad'); setW({ msg: L('ติ๊กให้ผู้ปกครองรับทราบก่อนนะ', 'Please tick the parent box first') }); return; } this.sfx('tap'); setW({ step: 'pay', ref: 'SN' + Math.random().toString(36).slice(2, 7).toUpperCase(), msg: '' }); },
+payAmt: baht(w.amt), payRef: w.ref,
+payTitle: L('สแกนจ่ายด้วยแอปธนาคาร', 'Scan with your banking app'),
+qrNote: L('QR พร้อมเพย์จะแสดงตรงนี้ เมื่อเชื่อมบัญชีรับเงินแล้ว', 'The PromptPay QR shows here once a receiving account is connected'),
+paySteps: L('1) สแกน QR และโอน ' + baht(w.amt) + ' · 2) ใส่รหัสอ้างอิง ' + w.ref + ' ในบันทึกช่วยจำ · 3) กด "โอนแล้ว"', '1) Scan and pay ' + baht(w.amt) + ' · 2) Put reference ' + w.ref + ' in the memo · 3) Tap "I have paid"'),
+paidLabel: L('โอนแล้ว (โหมดทดลอง: เติมให้ทันที)', 'I have paid (demo: adds it now)'),
+paid: () => { const w0 = Object.assign({}, w, this.state.wallet || {}); this.sfx('win'); this.setState({ wallet: Object.assign({}, w0, { bal: (w0.bal || 0) + w0.amt, step: '', hist: addHist(w0.hist, w0.amt, L('เติมเงิน', 'Top-up') + ' · ' + w0.ref), msg: L('เติมเงิน ', 'Added ') + baht(w0.amt) + L(' เข้าบัญชีแล้ว ✓', ' to your account ✓') }) }); },
+cancelLabel: L('ยกเลิก', 'Cancel'), cancel: () => setW({ step: '' }),
+shopTitle: L('2. ใช้เงินในบัญชี', '2. Spend your balance'),
+items: items,
+hasMsg: !!w.msg, msg: w.msg,
+histTitle: L('ประวัติล่าสุด', 'Recent activity'),
+hasHist: (w.hist || []).length > 0,
+hist: (w.hist || []).slice(0, 6).map((h) => ({ amt: (h.a > 0 ? '+' : '−') + baht(Math.abs(h.a)), t: h.t, d: fmtD(h.at), cls: h.a > 0 ? 'wl-h wl-in' : 'wl-h wl-out' })),
+demo: L('โหมดทดลอง: ยังไม่ได้เชื่อมระบบรับเงินจริง ไม่มีการตัดเงิน ยอดเงินเก็บไว้ในเครื่องนี้เท่านั้น', 'Demo mode: no real payment is connected and nothing is charged. The balance is kept on this device only.')
+};
+}
 addCoins(n) { this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + n }) }); }
 dailyVals() {
 const st = this.state, en = st.lang !== 'th', L = (a, b) => (en ? b : a);
@@ -2984,11 +3089,11 @@ claimedText: L('ครบแล้ว! พรุ่งนี้มาต่อ�
 claim: () => { const c = this.todayGet(); if (c.claimed) return; this.sfx('win'); this.setState({ today: Object.assign({}, c, { claimed: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + allN }) }); },
 pro: pro,
 noPro: !pro,
-proTitle: 'Study Night Pro',
+proTitle: 'Study Night Plus',
 proPitch: L('ปลดล็อกทุกจังหวัดและประเทศฟรี เหรียญรายวันคูณ 2 และช่วยให้ทีมทำโจทย์ใหม่ทุกสัปดาห์', 'Every province and country free, double daily coins, and you help the team write new questions every week.'),
 proPerks: [L('🌏 เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', '🌏 Every province and country free, no coins'), L('🪙 เหรียญเช็กอินและโบนัสรายวัน ×2', '🪙 Double check-in and daily bonus coins'), L('⭐ ป้าย PRO ข้างชื่อ', '⭐ PRO badge next to your coins'), L('💛 ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', '💛 Funds servers and new questions')].map((x) => ({ t: x })),
-proPrice: L('฿59 / เดือน · ราคาตัวอย่าง', '฿59 / month · example price'),
-proCta: L('ดู Pro', 'See Pro'),
+proPrice: L('฿59 / 30 วัน', '฿59 / 30 days'),
+proCta: L('ดู Plus', 'See Plus'),
 proOpen: () => { this.sfx('tap'); this.setState({ topup: Object.assign({}, this.state.topup, { open: true }) }); },
 proBtn: pro ? L('Pro เปิดอยู่ (ทดลอง) · ปิด', 'Pro is on (demo) · turn off') : L('ลอง Pro ฟรี (โหมดทดลอง)', 'Try Pro free (demo)'),
 proBtnStyle: pro ? 'cursor:pointer;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#FFC83D,#FF8A5C);border:0;color:#2a1000;font-family:\'Anuphan\',sans-serif;font-weight:800;font-size:16px;box-shadow:0 5px 0 rgba(0,0,0,0.3)',
@@ -6056,6 +6161,7 @@ cmodes: [{ id: 'learn', label: 'Lessons · Globe', sub: 'Spin the globe, pick a 
 lv: lvx,
 hl: hl,
 topup: tp,
+wl: this.walletVals(),
 zv: 'zoomveil' + (this.state.gZoom === 1 ? ' zv1' : this.state.gZoom === 2 ? ' zv2' : ''),
 hx: { welcome: en ? 'Welcome to' : 'ยินดีต้อนรับสู่', c1: en ? 'Social Studies + English' : 'สังคมศึกษา + ภาษาอังกฤษ', c2: en ? 'Kids and teens' : 'สำหรับเด็กและวัยรุ่น', c3: en ? 'No ranking, no bullying' : 'ไม่จัดอันดับ ไม่มีการบูลลี่', sponsor: en ? 'Sponsor or hire us' : 'สนับสนุน หรือจ้างทีมเรา', sponsorSub: en ? 'Partnerships · Custom projects' : 'พาร์ตเนอร์ · งานสั่งทำ', souvTitle: en ? 'Souvenir collection' : 'สะสมของที่ระลึก', souvSub: en ? 'Earn points to collect souvenirs: pass a city +10, save a note +5, finish a review +3. You have ' + (this.state.pts || 0) + ' pts.' : 'สะสมแต้มเพื่อแลกของที่ระลึก: ผ่านเมือง +10 บันทึกโน้ต +5 ทบทวนจบ +3 ตอนนี้คุณมี ' + (this.state.pts || 0) + ' แต้ม' },
 dy: this.dailyVals(),
