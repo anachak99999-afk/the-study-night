@@ -458,6 +458,33 @@ a.acr{text-decoration:none}
 @media (max-width:600px){.sp-amts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wdon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,122,138,.18),rgba(255,179,107,.14));border:1px solid rgba(255,160,140,.45);text-align:center}
 .wdon-k{font-size:13px;color:var(--muted)}.wdon-v{font-size:34px;font-weight:700}.wdon-g{font-weight:700;color:#FFD24A}.wdon-t{font-size:14px;color:var(--muted);line-height:1.6}
+/* missions: original chunky block-game look */
+.gtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gtab{cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px 12px 12px;border-radius:14px;background:#232b63;border:3px solid #0c1033;box-shadow:inset 0 3px 0 rgba(255,255,255,.12),0 6px 0 #0c1033;color:#F5F5FF;font-family:'Anuphan',sans-serif;transition:transform .12s,box-shadow .12s}
+.gtab:hover{transform:translateY(-2px);box-shadow:inset 0 3px 0 rgba(255,255,255,.12),0 8px 0 #0c1033}
+.gtab:active{transform:translateY(5px)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.12),0 1px 0 #0c1033}
+.gtab.on{background:linear-gradient(180deg,#ffd24a,#f5a623);color:#2a1700;border-color:#5a3600;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #5a3600}
+.gt-art{flex:none;width:96px;height:64px;border-radius:8px;overflow:hidden;border:3px solid rgba(0,0,0,.35);image-rendering:pixelated}.gt-art svg{display:block;width:100%;height:100%}
+.gt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gt-tx b{font-size:18px;font-weight:800}.gt-tx small{font-size:13px;line-height:1.45;opacity:.85}
+.gt-play{position:absolute;top:-11px;right:10px;padding:2px 10px;border-radius:6px;background:#3ddc84;color:#05301a;border:2px solid #05301a;font-size:12px;font-weight:800}
+.gtab:not(.on) .gt-play{background:#fff;color:#1b2350;border-color:#0c1033}
+.bk{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;padding:0 24px 26px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1f2760,#171d4c);border:3px solid #0a0d2e;box-shadow:inset 0 3px 0 rgba(255,255,255,.1),0 10px 0 #0a0d2e,0 30px 50px -20px rgba(0,0,0,.7)}
+.bk-ah{padding-top:24px}
+.bk-scene{margin:0 -24px;height:150px;border-bottom:3px solid #0a0d2e}.bk-scene svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.bk-bob{animation:bkBob 1.4s steps(2) infinite}.bk-bob2{animation:bkBob 1.7s steps(2) .3s infinite}@keyframes bkBob{50%{transform:translateY(-3px)}}
+.bk-fl{animation:bkFl .5s steps(2) infinite;transform-origin:0 -14px}@keyframes bkFl{50%{transform:scale(1.12,.9)}}
+.bk-tw{animation:bkTw 2s steps(2) infinite}@keyframes bkTw{50%{opacity:.2}}
+.bk-win{animation:bkTw 3s steps(2) infinite}.bk-ghost{animation:bkBob 1.2s steps(2) infinite}
+.bk-bar{height:16px;border-radius:4px;border:3px solid #0a0d2e;background:#0e1238;overflow:hidden}.bk-bar>div{height:100%;border-radius:0!important;background-color:var(--a1);background-image:linear-gradient(180deg,rgba(255,255,255,.4) 0 40%,transparent 40%)!important}
+.bk button:not(.mhobj){border-radius:10px!important;border:3px solid rgba(0,0,0,.45)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 5px 0 rgba(0,0,0,.5)!important;font-weight:800!important;transition:transform .08s,box-shadow .08s}
+.bk button:not(.mhobj):active{transform:translateY(4px)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.5)!important}
+.bk #sv-answer{border-radius:10px!important;border:3px solid #0a0d2e!important;background:#0e1238!important;box-shadow:inset 0 4px 0 rgba(0,0,0,.35)!important;font-weight:600}
+.bk-tile{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:10px;border:3px solid #0a0d2e;background:#262f70;box-shadow:inset 0 3px 0 rgba(255,255,255,.08)}
+.bk svg[width="26"]{filter:drop-shadow(0 2px 0 #0a0d2e)}
+.bk-room{border-radius:10px;overflow:hidden;border:4px solid #0a0d2e;background:#0B0A1E;box-shadow:inset 0 0 0 3px #3a3570,0 6px 0 #0a0d2e}
+.bk-room svg{shape-rendering:crispEdges}
+@media (max-width:600px){.gtabs{grid-template-columns:1fr}.bk{padding:0 16px 22px}.bk-scene{margin:0 -16px;height:120px}.bk-ah{padding-top:18px}.gt-art{width:84px;height:56px}}
+@media (prefers-reduced-motion:reduce){.bk-bob,.bk-bob2,.bk-fl,.bk-tw,.bk-win,.bk-ghost{animation:none}}
 .acx{box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;font-family:'Anuphan',sans-serif}
 .acx-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.05);border-radius:16px;padding:14px 16px}
 .acx-tx{min-width:0;display:flex;flex-direction:column;gap:2px}.acx-tx b{font-size:17px}.acx-tx small{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
@@ -1675,15 +1702,34 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:24px 24px 56px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 
 <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div class="gtabs">
 <sc-for list="{{gameTabs}}" as="g" hint-placeholder-count="2">
-<button type="button" sc-camel-on-click="{{ g.pick }}" style="{{g.style}}">{{g.label}}</button>
+<button type="button" class="{{g.cls}}" sc-camel-on-click="{{ g.pick }}" aria-pressed="{{g.on}}"><span class="gt-art"><sc-if value="{{ g.isSv }}" hint-placeholder-val="{{ true }}"><svg sc-camel-view-box="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#16206a"/><rect x="92" y="8" width="14" height="14" fill="#fff3c4"/><rect x="0" y="60" width="120" height="20" fill="#6b4a2e"/><rect x="0" y="60" width="120" height="6" fill="#4caf50"/><g transform="translate(76 60) scale(.62)"><rect x="-18" y="-8" width="36" height="8" fill="#7a4a2a"/><rect x="-12" y="-14" width="24" height="6" fill="#9a5f36"/>
+<g class="bk-fl"><rect x="-10" y="-30" width="20" height="16" fill="#ff8a3d"/><rect x="-6" y="-40" width="12" height="12" fill="#ffc44d"/><rect x="-3" y="-46" width="6" height="7" fill="#fff1a8"/></g></g><g transform="translate(46 60) scale(.62)"><g ><rect x="-14" y="-62" width="28" height="26" fill="#f2c39a"/><rect x="-14" y="-62" width="28" height="7" fill="#4a2f22"/><rect x="-8" y="-50" width="5" height="5" fill="#1b2350"/><rect x="4" y="-50" width="5" height="5" fill="#1b2350"/><rect x="-5" y="-42" width="10" height="2" fill="#a0523a"/>
+<rect x="-16" y="-36" width="32" height="22" fill="#4f7df0"/><rect x="-16" y="-36" width="32" height="5" fill="#6d96ff"/><rect x="-24" y="-35" width="8" height="18" fill="#f2c39a"/><rect x="16" y="-35" width="8" height="18" fill="#f2c39a"/>
+<rect x="-14" y="-14" width="13" height="14" fill="#2b3570"/><rect x="1" y="-14" width="13" height="14" fill="#2b3570"/></g></g></svg></sc-if><sc-if value="{{ g.isAh }}" hint-placeholder-val="{{ false }}"><svg sc-camel-view-box="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#1d1640"/><rect x="0" y="64" width="120" height="16" fill="#2b2252"/><rect x="30" y="30" width="60" height="34" fill="#6a5aa8"/><rect x="30" y="30" width="60" height="5" fill="#8c7ad0"/><path d="M24 32L60 10 96 32z" fill="#4a3d86"/><rect x="40" y="40" width="14" height="12" fill="#ffd24a" class="bk-win"/><rect x="66" y="40" width="14" height="12" fill="#2b2252"/><rect x="54" y="48" width="12" height="16" fill="#3a2f63"/><g class="bk-ghost"><rect x="88" y="14" width="18" height="18" fill="#e9ecff"/><rect x="88" y="32" width="5" height="5" fill="#e9ecff"/><rect x="101" y="32" width="5" height="5" fill="#e9ecff"/><rect x="92" y="20" width="3" height="4" fill="#1d1640"/><rect x="99" y="20" width="3" height="4" fill="#1d1640"/></g></svg></sc-if></span><span class="gt-tx"><b>{{g.label}}</b><small>{{g.sub}}</small></span><span class="gt-play">{{g.play}}</span></button>
 </sc-for>
 </div>
 
 <!-- SURVIVE THE NIGHT -->
 <sc-if value="{{ isSurvive }}" hint-placeholder-val="{{ true }}">
-<div style="box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.04));border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.6)">
+<div class="bk bk-sv"><div class="bk-scene" aria-hidden="true"><svg sc-camel-view-box="0 0 640 150" sc-camel-preserve-aspect-ratio="xMidYMax slice">
+
+<rect width="640" height="150" fill="#141b55"/><rect y="70" width="640" height="80" fill="#22307a"/><rect y="96" width="640" height="54" fill="#2c3d8f"/>
+<rect x="540" y="18" width="34" height="34" fill="#fff3c4"/><rect x="546" y="24" width="8" height="8" fill="#ffe08a"/><rect x="560" y="38" width="6" height="6" fill="#ffe08a"/>
+<g fill="#fff"><rect x="60" y="22" width="4" height="4" class="bk-tw"/><rect x="180" y="40" width="3" height="3"/><rect x="300" y="16" width="4" height="4" class="bk-tw"/><rect x="420" y="34" width="3" height="3"/><rect x="480" y="12" width="3" height="3" class="bk-tw"/><rect x="610" y="70" width="3" height="3"/><rect x="250" y="58" width="3" height="3"/></g>
+<rect x="0" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="0" y="112" width="32" height="9" fill="#4caf50"/><rect x="0" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="8" y="138" width="5" height="5" fill="#5a3d25"/><rect x="31" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="32" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="32" y="112" width="32" height="9" fill="#4caf50"/><rect x="32" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="40" y="132" width="5" height="5" fill="#5a3d25"/><rect x="63" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="64" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="64" y="112" width="32" height="9" fill="#4caf50"/><rect x="64" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="72" y="138" width="5" height="5" fill="#5a3d25"/><rect x="95" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="96" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="96" y="112" width="32" height="9" fill="#4caf50"/><rect x="96" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="104" y="132" width="5" height="5" fill="#5a3d25"/><rect x="127" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="128" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="128" y="112" width="32" height="9" fill="#4caf50"/><rect x="128" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="136" y="138" width="5" height="5" fill="#5a3d25"/><rect x="159" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="160" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="160" y="112" width="32" height="9" fill="#4caf50"/><rect x="160" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="168" y="132" width="5" height="5" fill="#5a3d25"/><rect x="191" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="192" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="192" y="112" width="32" height="9" fill="#4caf50"/><rect x="192" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="200" y="138" width="5" height="5" fill="#5a3d25"/><rect x="223" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="224" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="224" y="112" width="32" height="9" fill="#4caf50"/><rect x="224" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="232" y="132" width="5" height="5" fill="#5a3d25"/><rect x="255" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="256" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="256" y="112" width="32" height="9" fill="#4caf50"/><rect x="256" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="264" y="138" width="5" height="5" fill="#5a3d25"/><rect x="287" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="288" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="288" y="112" width="32" height="9" fill="#4caf50"/><rect x="288" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="296" y="132" width="5" height="5" fill="#5a3d25"/><rect x="319" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="320" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="320" y="112" width="32" height="9" fill="#4caf50"/><rect x="320" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="328" y="138" width="5" height="5" fill="#5a3d25"/><rect x="351" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="352" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="352" y="112" width="32" height="9" fill="#4caf50"/><rect x="352" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="360" y="132" width="5" height="5" fill="#5a3d25"/><rect x="383" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="384" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="384" y="112" width="32" height="9" fill="#4caf50"/><rect x="384" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="392" y="138" width="5" height="5" fill="#5a3d25"/><rect x="415" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="416" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="416" y="112" width="32" height="9" fill="#4caf50"/><rect x="416" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="424" y="132" width="5" height="5" fill="#5a3d25"/><rect x="447" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="448" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="448" y="112" width="32" height="9" fill="#4caf50"/><rect x="448" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="456" y="138" width="5" height="5" fill="#5a3d25"/><rect x="479" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="480" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="480" y="112" width="32" height="9" fill="#4caf50"/><rect x="480" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="488" y="132" width="5" height="5" fill="#5a3d25"/><rect x="511" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="512" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="512" y="112" width="32" height="9" fill="#4caf50"/><rect x="512" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="520" y="138" width="5" height="5" fill="#5a3d25"/><rect x="543" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="544" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="544" y="112" width="32" height="9" fill="#4caf50"/><rect x="544" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="552" y="132" width="5" height="5" fill="#5a3d25"/><rect x="575" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="576" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="576" y="112" width="32" height="9" fill="#4caf50"/><rect x="576" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="584" y="138" width="5" height="5" fill="#5a3d25"/><rect x="607" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/><rect x="608" y="112" width="32" height="40" fill="#6b4a2e"/><rect x="608" y="112" width="32" height="9" fill="#4caf50"/><rect x="608" y="121" width="32" height="3" fill="#3b8a3f"/><rect x="616" y="132" width="5" height="5" fill="#5a3d25"/><rect x="639" y="112" width="1" height="40" fill="rgba(0,0,0,.2)"/>
+<g transform="translate(70 112)"><rect x="-5" y="-30" width="10" height="30" fill="#6b4226"/><rect x="-20" y="-58" width="40" height="30" fill="#2e8b57"/><rect x="-20" y="-58" width="40" height="6" fill="#47b073"/><rect x="-12" y="-72" width="24" height="16" fill="#3a9e65"/><rect x="-12" y="-72" width="24" height="5" fill="#5cc487"/></g><g transform="translate(560 112)"><rect x="-5" y="-30" width="10" height="30" fill="#6b4226"/><rect x="-20" y="-58" width="40" height="30" fill="#2e8b57"/><rect x="-20" y="-58" width="40" height="6" fill="#47b073"/><rect x="-12" y="-72" width="24" height="16" fill="#3a9e65"/><rect x="-12" y="-72" width="24" height="5" fill="#5cc487"/></g><g transform="translate(118 112) scale(.8)"><rect x="-5" y="-30" width="10" height="30" fill="#6b4226"/><rect x="-20" y="-58" width="40" height="30" fill="#2e8b57"/><rect x="-20" y="-58" width="40" height="6" fill="#47b073"/><rect x="-12" y="-72" width="24" height="16" fill="#3a9e65"/><rect x="-12" y="-72" width="24" height="5" fill="#5cc487"/></g>
+<g transform="translate(330 112)"><rect x="-18" y="-8" width="36" height="8" fill="#7a4a2a"/><rect x="-12" y="-14" width="24" height="6" fill="#9a5f36"/>
+<g class="bk-fl"><rect x="-10" y="-30" width="20" height="16" fill="#ff8a3d"/><rect x="-6" y="-40" width="12" height="12" fill="#ffc44d"/><rect x="-3" y="-46" width="6" height="7" fill="#fff1a8"/></g></g>
+<g transform="translate(280 112)"><g class="bk-bob"><rect x="-14" y="-62" width="28" height="26" fill="#f2c39a"/><rect x="-14" y="-62" width="28" height="7" fill="#4a2f22"/><rect x="-8" y="-50" width="5" height="5" fill="#1b2350"/><rect x="4" y="-50" width="5" height="5" fill="#1b2350"/><rect x="-5" y="-42" width="10" height="2" fill="#a0523a"/>
+<rect x="-16" y="-36" width="32" height="22" fill="#4f7df0"/><rect x="-16" y="-36" width="32" height="5" fill="#6d96ff"/><rect x="-24" y="-35" width="8" height="18" fill="#f2c39a"/><rect x="16" y="-35" width="8" height="18" fill="#f2c39a"/>
+<rect x="-14" y="-14" width="13" height="14" fill="#2b3570"/><rect x="1" y="-14" width="13" height="14" fill="#2b3570"/></g></g>
+<g transform="translate(392 112) scale(-1 1)"><g class="bk-bob2"><g ><rect x="-14" y="-62" width="28" height="26" fill="#f2c39a"/><rect x="-14" y="-62" width="28" height="7" fill="#1b1b1b"/><rect x="-8" y="-50" width="5" height="5" fill="#1b2350"/><rect x="4" y="-50" width="5" height="5" fill="#1b2350"/><rect x="-5" y="-42" width="10" height="2" fill="#a0523a"/>
+<rect x="-16" y="-36" width="32" height="22" fill="#e0566b"/><rect x="-16" y="-36" width="32" height="5" fill="#ff7a8a"/><rect x="-24" y="-35" width="8" height="18" fill="#f2c39a"/><rect x="16" y="-35" width="8" height="18" fill="#f2c39a"/>
+<rect x="-14" y="-14" width="13" height="14" fill="#2b3570"/><rect x="1" y="-14" width="13" height="14" fill="#2b3570"/></g></g></g>
+<rect x="440" y="92" width="20" height="20" fill="#8a8f9e"/><rect x="440" y="92" width="20" height="5" fill="#b4b9c7"/><rect x="462" y="100" width="12" height="12" fill="#8a8f9e"/>
+</svg></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
 <div style="display:flex;flex-direction:column;gap:2px">
 <div style="font-family:var(--f-disp);font-weight:800;font-size:24px">Survive the Night</div>
@@ -1701,7 +1747,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 </div>
 </div>
 </div>
-<div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.10);overflow:hidden"><div style="{{svBarStyle}}"></div></div>
+<div class="bk-bar"><div style="{{svBarStyle}}"></div></div>
 
 <sc-if value="{{ svPlaying }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:20px">
@@ -1740,7 +1786,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="color:var(--muted)">{{svResultText}}</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%">
 <sc-for list="{{svStats}}" as="s" hint-placeholder-count="3">
-<div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
+<div class="bk-tile">
 <div style="font-family:var(--f-disp);font-weight:800;font-size:24px">{{s.value}}</div>
 <div style="font-size:13px;color:var(--dim)">{{s.label}}</div>
 </div>
@@ -1754,7 +1800,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 
 <!-- ANOMALY HOUSE -->
 <sc-if value="{{ isAnomaly }}" hint-placeholder-val="{{ false }}">
-<div style="box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.04));border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.6)">
+<div class="bk bk-ah">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
 <div style="display:flex;flex-direction:column;gap:2px">
 <div style="font-family:var(--f-disp);font-weight:800;font-size:24px">Anomaly House</div>
@@ -1776,7 +1822,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{mhNights}}" as="n" hint-placeholder-count="7"><button type="button" sc-camel-on-click="{{ n.pick }}" style="{{n.style}}">{{n.label}}</button></sc-for></div>
 
 <!-- the room -->
-<div style="box-sizing:border-box;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#0B0A1E">
+<div class="bk-room">
 <svg sc-camel-view-box="0 0 640 400" role="group" aria-label="Anomaly House" style="width:100%;height:auto;display:block">
 <rect x="0" y="0" width="640" height="270" fill="#2A2658"></rect>
 <rect x="0" y="270" width="640" height="130" fill="#1A1740"></rect>
@@ -6470,7 +6516,7 @@ const rootStyle = [
 '--a2:' + th.a2,
 '--onA:' + th.onA,
 '--ring:' + th.a1 + '33',
-'--glass:' + (tab === 'content' || tab === 'account' || tab === 'support' ? 'rgba(22,26,66,0.94)' : 'rgba(255,255,255,0.07)'),
+'--glass:' + (tab === 'content' || tab === 'account' || tab === 'support' || tab === 'mission' ? 'rgba(22,26,66,0.94)' : 'rgba(255,255,255,0.07)'),
 '--line:rgba(255,255,255,0.14)',
 '--text:#F5F5FF',
 '--muted:rgba(245,245,255,0.78)',
@@ -6972,9 +7018,9 @@ meta: n === 1 ? (en ? 'PDF answer sheet · 50 questions' : 'PDF กระดา�
 /* ---------- MISSION: GAME SWITCH ---------- */
 const game = this.state.game;
 const gameTabs = [
-{ id: 'survive', label: 'Survive the Night' },
-{ id: 'anomaly', label: 'Anomaly House' }
-].map((g) => ({ label: g.label, pick: () => this.setState({ game: g.id }), style: pillStyle(game === g.id) }));
+{ id: 'survive', label: 'Survive the Night', sub: L('ฝ่าเหตุการณ์ประวัติศาสตร์ 10 รอบ พิมพ์คำตอบให้รอด', 'Get through 10 history events by typing the answer') },
+{ id: 'anomaly', label: 'Anomaly House', sub: L('หาของผิดปกติในบ้าน 14 คืน ด้วยคณิตศาสตร์', 'Find what is wrong in the house over 14 nights, using maths') }
+].map((g) => ({ label: g.label, sub: g.sub, isSv: g.id === 'survive', isAh: g.id === 'anomaly', on: game === g.id ? 'true' : 'false', cls: 'gtab' + (game === g.id ? ' on' : ''), play: game === g.id ? L('▶ กำลังเล่น', '▶ Playing') : L('▶ เล่น', '▶ Play'), pick: () => { this.sfx('tap'); this.setState({ game: g.id }); } }));
 
 /* ---------- MISSION: SURVIVE THE NIGHT (historical events, type the answer) ---------- */
 const EVENTS = this.svDeck();
