@@ -770,3 +770,25 @@ more: [
 ]
 }
 };
+
+/* Where to study next when a social-studies question is missed: a lesson id from the globe (Lessons · Globe).
+   Index = exam day. Leave a day out to show no lesson button. */
+(function () {
+  var LEARN = [
+    'e_phuket',  // 0 supply, demand and prices
+    'c_parl',    // 1 democracy, majority rule, local government
+    'g_flood',   // 2 floods, monkey cheeks, GIS
+    'sbc',       // 3 time, evidence and the historical method
+    'r_sarnath', // 4 religious teachings
+    'e_bot',     // 5 inflation, exchange rate, policy rate
+    'g_tsunami', // 6 storms and the disaster cycle
+    'c_parl',    // 7 law, rights and consumers
+    'h_rtn',     // 8 Bowring Treaty, Rattanakosin and reform
+    'e_bot',     // 9 taxes and fiscal policy
+    'g_inthanon',// 10 PM2.5, basins, temperature inversion
+    'r_sarnath', // 11 Four Noble Truths
+    'c_asean',   // 12 ASEAN
+    'c_parl'     // 13 constitution and elections
+  ];
+  LEARN.forEach(function (id, i) { if (window.STN_EXAM[i]) window.STN_EXAM[i].social.learn = id; });
+})();
